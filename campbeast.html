@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CAMPBEAST - Premium Camping Equipment Rental. Powered by Travel Hawla. Tents, sleeping bags, hiking gear and more for your next adventure.">
+<title>CAMPBEAST — Premium Camping Equipment Rental | Powered by Travel Hawla</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>
+  :root {
+    --forest: #1a3a1a;
+    --pine: #2d5a27;
+    --moss: #4a7c3f;
+    --sage: #7aab6b;
+    --bark: #5c3d1e;
+    --earth: #8b5e3c;
+    --sand: #d4a96a;
+    --cream: #f5f0e8;
+    --charcoal: #1c1c1c;
+    --offwhite: #faf8f4;
+    --accent: #e8a020;
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--offwhite);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ─── TYPOGRAPHY ─── */
+  .display-font { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.04em; }
+
+  /* ─── NAVBAR ─── */
+  .navbar-campbeast {
+    background: var(--forest);
+    padding: 0.75rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .navbar-brand-cb {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--sand) !important;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+  }
+  .navbar-brand-cb span { color: var(--sage); }
+  .powered-tag {
+    font-size: 0.65rem;
+    color: var(--sage);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    line-height: 1;
+    margin-top: -4px;
+  }
+  .nav-link-cb {
+    color: rgba(255,255,255,0.8) !important;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    padding: 0.5rem 1rem !important;
+    transition: color 0.2s;
+    text-decoration: none;
+  }
+  .nav-link-cb:hover { color: var(--sand) !important; }
+  .nav-link-cb.active { color: var(--sand) !important; }
+  .btn-nav-rent {
+    background: var(--accent);
+    color: var(--charcoal);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border: none;
+    padding: 0.5rem 1.25rem;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-nav-rent:hover { background: #f0aa22; color: var(--charcoal); transform: translateY(-1px); }
+  .cart-badge {
+    background: var(--accent);
+    color: var(--charcoal);
+    font-size: 0.65rem;
+    font-weight: 700;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: -4px;
+    right: -4px;
+  }
+
+  /* ─── PAGE SECTIONS ─── */
+  .page-section { display: none; }
+  .page-section.active { display: block; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 92vh;
+    background: linear-gradient(135deg, rgba(15,30,12,0.88) 0%, rgba(26,58,26,0.75) 50%, rgba(44,80,25,0.6) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='800'%3E%3Crect fill='%231a3a1a' width='1400' height='800'/%3E%3Cellipse cx='700' cy='600' rx='600' ry='300' fill='%232d5a27' opacity='0.4'/%3E%3Cellipse cx='200' cy='750' rx='350' ry='200' fill='%23193015' opacity='0.7'/%3E%3Cellipse cx='1200' cy='780' rx='300' ry='180' fill='%23193015' opacity='0.7'/%3E%3Cpath d='M0 400 L120 200 L240 400Z' fill='%231c2e1a' opacity='0.8'/%3E%3Cpath d='M80 400 L220 150 L360 400Z' fill='%23243320' opacity='0.7'/%3E%3Cpath d='M900 400 L1020 180 L1140 400Z' fill='%231c2e1a' opacity='0.8'/%3E%3Cpath d='M1000 400 L1140 140 L1280 400Z' fill='%23243320' opacity='0.7'/%3E%3Ccircle cx='700' cy='120' r='60' fill='%23f5c842' opacity='0.15'/%3E%3C/svg%3E") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+  .hero-tagline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    color: var(--white);
+    line-height: 0.95;
+    letter-spacing: 0.03em;
+  }
+  .hero-tagline .accent-word { color: var(--sand); }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.75);
+    max-width: 520px;
+    line-height: 1.6;
+    margin: 1.5rem 0 2.5rem;
+  }
+  .btn-hero-primary {
+    background: var(--accent);
+    color: var(--charcoal);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: none;
+    padding: 0.9rem 2.2rem;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+  }
+  .btn-hero-primary:hover { background: #f0aa22; color: var(--charcoal); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,160,32,0.35); }
+  .btn-hero-outline {
+    background: transparent;
+    color: var(--white);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: 2px solid rgba(255,255,255,0.4);
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+  }
+  .btn-hero-outline:hover { border-color: var(--sand); color: var(--sand); }
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+  .hero-stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: var(--sand);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.4);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+  /* ─── SECTION LABELS ─── */
+  .section-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--moss);
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    color: var(--forest);
+    letter-spacing: 0.03em;
+    line-height: 1.05;
+  }
+  .section-title.light { color: var(--white); }
+  .section-sub {
+    font-size: 1rem;
+    color: #666;
+    max-width: 560px;
+    line-height: 1.65;
+    margin-top: 0.75rem;
+  }
+
+  /* ─── EQUIPMENT CARDS ─── */
+  .equipment-card {
+    background: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #e8e0d4;
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+  }
+  .equipment-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(26,58,26,0.15); }
+  .equipment-card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    color: var(--moss);
+  }
+  .equipment-card-body { padding: 1.25rem; }
+  .equipment-category-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--moss);
+    background: rgba(74,124,63,0.1);
+    padding: 3px 10px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 0.6rem;
+  }
+  .equipment-name {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--forest);
+    margin-bottom: 0.4rem;
+  }
+  .equipment-desc {
+    font-size: 0.82rem;
+    color: #777;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+  .equipment-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--bark);
+    letter-spacing: 0.02em;
+  }
+  .equipment-price span {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #999;
+  }
+  .equipment-rating { font-size: 0.8rem; color: var(--accent); }
+  .equipment-rating .count { color: #999; font-size: 0.75rem; }
+  .stock-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+  .in-stock { background: rgba(74,124,63,0.12); color: var(--pine); }
+  .low-stock { background: rgba(232,160,32,0.15); color: #b07000; }
+  .btn-rent-card {
+    background: var(--forest);
+    color: var(--white);
+    border: none;
+    padding: 0.55rem 1.2rem;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-rent-card:hover { background: var(--pine); color: var(--white); }
+  .btn-outline-dark-sm {
+    background: transparent;
+    color: var(--forest);
+    border: 1.5px solid var(--forest);
+    padding: 0.5rem 1.1rem;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-outline-dark-sm:hover { background: var(--forest); color: var(--white); }
+
+  /* ─── CATEGORIES STRIP ─── */
+  .category-pill {
+    background: var(--white);
+    border: 1.5px solid #ddd;
+    color: #555;
+    padding: 0.5rem 1.2rem;
+    border-radius: 40px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .category-pill:hover, .category-pill.active {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: var(--white);
+  }
+  .categories-scroll {
+    display: flex;
+    gap: 0.6rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    scrollbar-width: none;
+  }
+  .categories-scroll::-webkit-scrollbar { display: none; }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonial-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 1.75rem;
+    border: 1px solid #e8e0d4;
+    position: relative;
+  }
+  .testimonial-card::before {
+    content: '"';
+    font-family: Georgia, serif;
+    font-size: 5rem;
+    color: var(--sage);
+    opacity: 0.25;
+    position: absolute;
+    top: -10px;
+    left: 1.25rem;
+    line-height: 1;
+  }
+  .testimonial-text {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 1.25rem;
+  }
+  .testimonial-author { font-weight: 700; color: var(--forest); font-size: 0.9rem; }
+  .testimonial-location { font-size: 0.78rem; color: #999; }
+
+  /* ─── BLOG CARDS ─── */
+  .blog-card {
+    background: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #e8e0d4;
+  }
+  .blog-card-header {
+    height: 160px;
+    background: var(--pine);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: rgba(255,255,255,0.3);
+    overflow: hidden;
+    position: relative;
+  }
+  .blog-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--accent);
+    color: var(--charcoal);
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 3px;
+  }
+  .blog-card-body { padding: 1.25rem; }
+  .blog-date { font-size: 0.75rem; color: #aaa; margin-bottom: 0.4rem; }
+  .blog-title { font-weight: 700; font-size: 0.95rem; color: var(--forest); line-height: 1.4; margin-bottom: 0.5rem; }
+  .blog-excerpt { font-size: 0.82rem; color: #777; line-height: 1.55; }
+
+  /* ─── WHATSAPP BUTTON ─── */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 999;
+    background: #25d366;
+    color: white;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.5); color: white; }
+  .whatsapp-label {
+    position: fixed;
+    bottom: 2.6rem;
+    right: 5.5rem;
+    background: var(--charcoal);
+    color: white;
+    font-size: 0.78rem;
+    padding: 4px 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    z-index: 999;
+  }
+  .whatsapp-float:hover ~ .whatsapp-label { opacity: 1; }
+
+  /* ─── DARK BANNER ─── */
+  .dark-banner {
+    background: var(--forest);
+    color: var(--white);
+    padding: 5rem 0;
+  }
+  .dark-banner .section-sub { color: rgba(255,255,255,0.65); }
+
+  /* ─── FEATURES GRID ─── */
+  .feature-item { text-align: center; padding: 1.5rem 1rem; }
+  .feature-icon {
+    width: 64px; height: 64px;
+    background: rgba(74,124,63,0.12);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; color: var(--moss);
+    margin: 0 auto 1rem;
+  }
+  .feature-title { font-weight: 700; font-size: 0.95rem; color: var(--forest); margin-bottom: 0.35rem; }
+  .feature-desc { font-size: 0.83rem; color: #777; line-height: 1.55; }
+
+  /* ─── SEARCH & FILTERS ─── */
+  .search-bar-wrap {
+    background: var(--white);
+    border-radius: 8px;
+    border: 1.5px solid #ddd;
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    gap: 0.75rem;
+  }
+  .search-bar-wrap input {
+    border: none;
+    outline: none;
+    font-size: 0.9rem;
+    flex: 1;
+    background: transparent;
+    color: var(--charcoal);
+  }
+  .search-bar-wrap input::placeholder { color: #bbb; }
+  .filter-select {
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    padding: 0.55rem 1rem;
+    font-size: 0.85rem;
+    color: var(--charcoal);
+    background: var(--white);
+    outline: none;
+    cursor: pointer;
+  }
+
+  /* ─── CART PANEL ─── */
+  .cart-overlay {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5); z-index: 1050;
+    display: none; justify-content: flex-end;
+  }
+  .cart-overlay.open { display: flex; }
+  .cart-panel {
+    background: var(--white);
+    width: 420px; max-width: 100%;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    animation: slideIn 0.3s ease;
+  }
+  @keyframes slideIn { from{transform:translateX(100%)} to{transform:translateX(0)} }
+  .cart-item {
+    display: flex; gap: 1rem;
+    align-items: flex-start;
+    padding: 1rem 0;
+    border-bottom: 1px solid #eee;
+  }
+  .cart-item-icon {
+    width: 56px; height: 56px;
+    background: var(--cream);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; flex-shrink: 0;
+  }
+  .qty-btn {
+    width: 28px; height: 28px;
+    border: 1px solid #ddd;
+    background: var(--white);
+    border-radius: 4px;
+    font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-weight: 700;
+    transition: background 0.15s;
+  }
+  .qty-btn:hover { background: var(--cream); }
+
+  /* ─── BOOKING MODAL ─── */
+  .modal-overlay {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.55); z-index: 1100;
+    display: none; align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .booking-modal {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 2rem;
+    width: 520px; max-width: 95vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: fadeIn 0.25s ease;
+  }
+  @keyframes fadeIn { from{opacity:0;transform:scale(0.97)} to{opacity:1;transform:scale(1)} }
+  .modal-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--forest);
+    margin-bottom: 1.25rem;
+    letter-spacing: 0.04em;
+  }
+  .form-label-cb { font-size: 0.83rem; font-weight: 600; color: var(--forest); margin-bottom: 0.35rem; display: block; }
+  .form-input-cb {
+    width: 100%;
+    border: 1.5px solid #ddd;
+    border-radius: 6px;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.9rem;
+    outline: none;
+    color: var(--charcoal);
+    transition: border-color 0.2s;
+  }
+  .form-input-cb:focus { border-color: var(--moss); }
+  .booking-summary {
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin: 1.25rem 0;
+  }
+  .summary-row {
+    display: flex; justify-content: space-between;
+    font-size: 0.88rem;
+    padding: 0.3rem 0;
+    color: #555;
+  }
+  .summary-row.total {
+    font-weight: 700; font-size: 1rem; color: var(--forest);
+    border-top: 1px solid #ccc; margin-top: 0.5rem; padding-top: 0.5rem;
+  }
+  .btn-confirm {
+    background: var(--forest);
+    color: var(--white);
+    border: none;
+    width: 100%;
+    padding: 0.85rem;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-confirm:hover { background: var(--pine); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--charcoal);
+    color: rgba(255,255,255,0.7);
+    padding: 4rem 0 2rem;
+  }
+  .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: var(--sand);
+    letter-spacing: 0.06em;
+  }
+  .footer-brand span { color: var(--sage); }
+  .footer-desc { font-size: 0.85rem; line-height: 1.65; margin-top: 0.75rem; color: rgba(255,255,255,0.5); max-width: 280px; }
+  .footer-heading { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sand); margin-bottom: 1rem; }
+  .footer-link { display: block; color: rgba(255,255,255,0.5); font-size: 0.85rem; text-decoration: none; padding: 0.25rem 0; transition: color 0.2s; }
+  .footer-link:hover { color: var(--sand); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); margin-top: 3rem; padding-top: 1.5rem; font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+  .social-icon { color: rgba(255,255,255,0.5); font-size: 1.1rem; margin-right: 1rem; text-decoration: none; transition: color 0.2s; }
+  .social-icon:hover { color: var(--sand); }
+
+  /* ─── PAGE HEADER BANNERS ─── */
+  .page-banner {
+    background: linear-gradient(135deg, var(--forest) 0%, var(--pine) 100%);
+    padding: 5rem 0 4rem;
+    color: var(--white);
+  }
+  .page-banner h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    letter-spacing: 0.04em;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .page-banner .breadcrumb-item { color: rgba(255,255,255,0.55); font-size: 0.82rem; }
+  .page-banner .breadcrumb-item.active { color: var(--sand); }
+  .page-banner .breadcrumb-item a { color: rgba(255,255,255,0.55); text-decoration: none; }
+  .page-banner .breadcrumb-item + .page-banner .breadcrumb-item::before { color: rgba(255,255,255,0.3); }
+
+  /* ─── ABOUT PAGE ─── */
+  .about-stat {
+    text-align: center; padding: 1.5rem;
+    background: var(--white); border-radius: 8px; border: 1px solid #e8e0d4;
+  }
+  .about-stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: var(--moss); letter-spacing: 0.03em; }
+  .about-stat-label { font-size: 0.82rem; color: #888; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+  .team-card {
+    background: var(--white); border-radius: 8px; overflow: hidden; border: 1px solid #e8e0d4; text-align: center; padding: 2rem 1.5rem;
+  }
+  .team-avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: var(--pine); display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--sand);
+    margin: 0 auto 1rem; letter-spacing: 0.04em;
+  }
+  .team-name { font-weight: 700; font-size: 1rem; color: var(--forest); }
+  .team-role { font-size: 0.82rem; color: #888; margin-top: 0.25rem; }
+
+  /* ─── USER AUTH ─── */
+  .auth-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 2.5rem;
+    border: 1px solid #e8e0d4;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+  .auth-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--forest);
+    letter-spacing: 0.06em;
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  .auth-logo span { color: var(--moss); }
+  .tab-toggle {
+    display: flex;
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 4px;
+    margin-bottom: 1.75rem;
+  }
+  .tab-btn {
+    flex: 1; text-align: center;
+    padding: 0.5rem;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: #888;
+    transition: all 0.2s;
+  }
+  .tab-btn.active { background: var(--white); color: var(--forest); box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+
+  /* ─── DASHBOARD ─── */
+  .dashboard-sidebar {
+    background: var(--forest);
+    min-height: 100vh;
+    padding: 1.5rem 0;
+    width: 240px;
+    position: fixed;
+    left: 0; top: 0;
+    z-index: 100;
+  }
+  .dashboard-main { margin-left: 240px; min-height: 100vh; background: var(--offwhite); }
+  .sidebar-nav-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.7rem 1.5rem;
+    color: rgba(255,255,255,0.65);
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    border-left: 3px solid transparent;
+  }
+  .sidebar-nav-item:hover, .sidebar-nav-item.active {
+    color: var(--sand);
+    background: rgba(255,255,255,0.06);
+    border-left-color: var(--sand);
+  }
+  .dash-stat-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid #e8e0d4;
+  }
+  .dash-stat-label { font-size: 0.78rem; font-weight: 600; color: #aaa; text-transform: uppercase; letter-spacing: 0.08em; }
+  .dash-stat-value { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: var(--forest); letter-spacing: 0.02em; margin-top: 0.25rem; }
+  .dash-stat-change { font-size: 0.78rem; color: var(--moss); font-weight: 600; }
+  .booking-row {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 0.9rem 1.25rem;
+    background: var(--white);
+    border-radius: 8px;
+    border: 1px solid #e8e0d4;
+    margin-bottom: 0.6rem;
+    font-size: 0.87rem;
+  }
+  .booking-icon { font-size: 1.5rem; width: 44px; height: 44px; background: var(--cream); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .status-pill {
+    padding: 3px 12px; border-radius: 20px; font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .status-active { background: rgba(74,124,63,0.12); color: var(--pine); }
+  .status-pending { background: rgba(232,160,32,0.15); color: #b07000; }
+  .status-returned { background: rgba(150,150,150,0.12); color: #666; }
+  .status-cancelled { background: rgba(220,53,69,0.1); color: #c0392b; }
+
+  /* ─── ADMIN DASHBOARD ─── */
+  .admin-sidebar { background: var(--charcoal); }
+  .admin-sidebar .sidebar-nav-item { color: rgba(255,255,255,0.55); }
+  .admin-sidebar .sidebar-nav-item:hover, .admin-sidebar .sidebar-nav-item.active { color: var(--sand); border-left-color: var(--accent); }
+
+  /* ─── CONTACT PAGE ─── */
+  .contact-info-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 1.5rem;
+    border: 1px solid #e8e0d4;
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .contact-icon {
+    width: 44px; height: 44px;
+    background: rgba(74,124,63,0.1);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; color: var(--moss); flex-shrink: 0;
+  }
+
+  /* ─── FAQ ─── */
+  .faq-item { border: 1px solid #e8e0d4; border-radius: 8px; margin-bottom: 0.6rem; overflow: hidden; }
+  .faq-question {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 1.25rem; background: var(--white); cursor: pointer; font-weight: 600; font-size: 0.92rem; color: var(--forest);
+  }
+  .faq-answer { padding: 0 1.25rem 1.1rem; font-size: 0.88rem; line-height: 1.65; color: #666; background: var(--white); display: none; }
+  .faq-answer.open { display: block; }
+
+  /* ─── NEWSLETTER ─── */
+  .newsletter-input-group {
+    display: flex; gap: 0.5rem; max-width: 440px; margin: 0 auto;
+  }
+  .newsletter-input-group input {
+    flex: 1; background: rgba(255,255,255,0.1);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: 6px; padding: 0.7rem 1rem;
+    color: var(--white); font-size: 0.9rem; outline: none;
+  }
+  .newsletter-input-group input::placeholder { color: rgba(255,255,255,0.4); }
+  .newsletter-input-group input:focus { border-color: var(--sage); }
+  .btn-newsletter {
+    background: var(--accent); color: var(--charcoal);
+    border: none; padding: 0.7rem 1.5rem; border-radius: 6px; font-weight: 700; font-size: 0.88rem; cursor: pointer; white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .btn-newsletter:hover { background: #f0aa22; }
+
+  /* ─── TOAST ─── */
+  .toast-cb {
+    position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    background: var(--forest); color: var(--white);
+    padding: 0.8rem 1.75rem; border-radius: 8px;
+    font-size: 0.88rem; font-weight: 600;
+    z-index: 9999;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .toast-cb.show { opacity: 1; }
+
+  /* ─── ITEM DETAIL PAGE ─── */
+  .item-big-icon {
+    height: 340px; background: var(--cream); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8rem; color: var(--moss);
+  }
+  .item-thumb { width: 72px; height: 72px; border-radius: 8px; background: var(--cream); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; }
+  .item-thumb.active { border-color: var(--moss); }
+  .review-card { background: var(--white); border-radius: 8px; padding: 1.25rem; border: 1px solid #e8e0d4; margin-bottom: 0.75rem; }
+  .reviewer-name { font-weight: 700; font-size: 0.9rem; color: var(--forest); }
+  .review-date { font-size: 0.75rem; color: #bbb; }
+
+  /* ─── PRICE RANGE SLIDER ─── */
+  .range-slider-wrap input[type=range] { width: 100%; accent-color: var(--moss); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 991px) {
+    .dashboard-sidebar { position: relative; width: 100%; min-height: auto; }
+    .dashboard-main { margin-left: 0; }
+  }
+  @media (max-width: 767px) {
+    .hero-stats { gap: 1.5rem; }
+    .hero-stat-num { font-size: 1.7rem; }
+    .newsletter-input-group { flex-direction: column; }
+    .cart-panel { width: 100%; }
+  }
+  @media (max-width: 575px) {
+    .hero-tagline { font-size: 3rem; }
+  }
+
+  /* ─── UTILITIES ─── */
+  .bg-cream { background: var(--cream); }
+  .bg-forest { background: var(--forest); }
+  .text-forest { color: var(--forest); }
+  .text-moss { color: var(--moss); }
+  .text-sand { color: var(--sand); }
+  .text-accent { color: var(--accent); }
+  .fw-700 { font-weight: 700; }
+  .divider { height: 1px; background: #e8e0d4; margin: 0; }
+  .star-filled { color: var(--accent); }
+  .star-empty { color: #ddd; }
+
+    /* Slider Background Animation Engine */
+  .hero-slider .slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    z-index: -1;
+    animation: imageFade 25s linear infinite;
+  }
+
+  @keyframes imageFade {
+    0% { opacity: 0; transform: scale(1); }
+    4% { opacity: 1; }
+    20% { opacity: 1; }
+    24% { opacity: 0; transform: scale(1.05); }
+    100% { opacity: 0; }
+  }
+
+  /* Responsive Adjustments for New Stats Elements */
+  @media (max-width: 576px) {
+    .hero-stats {
+      gap: 1.5rem !important;
+    }
+    .hero-stat-num {
+      font-size: 2.2rem !important;
+    }
+    .hero-stat-label {
+      font-size: 0.85rem !important;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ NAVBAR ═══════════════════════ -->
+<nav class="navbar-campbeast">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between w-100">
+      <a href="#" class="navbar-brand-cb" onclick="showPage('home')">
+        CAMP<span>BEAST</span>
+        <span class="powered-tag">Powered by Travel Hawla</span>
+      </a>
+      <div class="d-none d-lg-flex align-items-center gap-1">
+        <a href="#" class="nav-link-cb active" id="nav-home" onclick="showPage('home');setActive('nav-home')">Home</a>
+        <a href="#" class="nav-link-cb" id="nav-about" onclick="showPage('about');setActive('nav-about')">About</a>
+        <a href="#" class="nav-link-cb" id="nav-catalog" onclick="showPage('catalog');setActive('nav-catalog')">Equipment</a>
+        <a href="#" class="nav-link-cb" id="nav-blog" onclick="showPage('blog');setActive('nav-blog')">Blog</a>
+        <a href="#" class="nav-link-cb" id="nav-contact" onclick="showPage('contact');setActive('nav-contact')">Contact</a>
+        <a href="#" class="nav-link-cb" id="nav-faq" onclick="showPage('faq');setActive('nav-faq')">FAQ</a>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        
+        <a href="#" class="btn-nav-rent d-none d-lg-block" onclick="showPage('catalog');setActive('nav-catalog')">Browse Gear</a>
+        
+        <button class="d-lg-none" style="background:none;border:none;color:white;font-size:1.4rem" onclick="toggleMobileMenu()"><i class="bi bi-list"></i></button>
+      </div>
+    </div>
+  </div>
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" style="display:none;background:var(--pine);padding:1rem 0">
+    <div class="container d-flex flex-column gap-1">
+      <a href="#" class="nav-link-cb" onclick="showPage('home');toggleMobileMenu()">Home</a>
+      <a href="#" class="nav-link-cb" onclick="showPage('about');toggleMobileMenu()">About</a>
+      <a href="#" class="nav-link-cb" onclick="showPage('catalog');toggleMobileMenu()">Equipment</a>
+      <a href="#" class="nav-link-cb" onclick="showPage('blog');toggleMobileMenu()">Blog</a>
+      <a href="#" class="nav-link-cb" onclick="showPage('contact');toggleMobileMenu()">Contact</a>
+      <a href="#" class="nav-link-cb" onclick="showPage('faq');toggleMobileMenu()">FAQ</a>
+      <a href="#" class="nav-link-cb" onclick="showPage('auth');toggleMobileMenu()">Login / Sign Up</a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════ HOME PAGE ═══════════════════════ -->
+<div class="page-section active" id="page-home">
+
+  <section class="hero" style="position: relative; overflow: hidden; background: #1a1a1a;">
+  
+  <div class="hero-slider" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0;">
+    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=1920'); animation-delay: 0s;"></div>
+    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1537905569824-f89f14cceb68?q=80&w=1920'); animation-delay: 5s;"></div>
+    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1510312305653-8ed496efae75?q=80&w=1920'); animation-delay: 10s;"></div>
+    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1470246973918-29a93221c455?q=80&w=1920'); animation-delay: 15s;"></div>
+    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?q=80&w=1920'); animation-delay: 20s;"></div>
+    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 100%);"></div>
+  </div>
+
+  <div class="container" style="position:relative; z-index:1; padding-top: 5rem; padding-bottom: 5rem;">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <div style="font-size:0.72rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--sage); margin-bottom:1rem">🏕 Sri Lanka's Premier Gear Rental</div>
+        <h1 class="hero-tagline">
+          GEAR UP.<br>
+          <span class="accent-word">GET OUT.</span><br>
+          CONQUER.
+        </h1>
+        <p class="hero-sub">Premium camping equipment delivered to your door. From weekend getaways to expedition peaks — we've got everything you need, without the gear-locker overhead.</p>
+        
+        <div class="d-flex flex-wrap gap-3" style="margin-bottom: 3.5rem;">
+          <a href="#" class="btn-hero-primary" onclick="showPage('catalog');setActive('nav-catalog')">Browse Equipment <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+        
+        <div class="hero-stats" style="position: absolute; left: 0; right: 0; width: 100%; display: flex; flex-wrap: wrap; justify-content: space-around; gap: 1.5rem; border-top: 1px solid rgba(255,255,255,0.15); padding: 2rem 5%; box-sizing: border-box; background: transparent; z-index: 10;">
+  
+</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint"><i class="bi bi-chevron-down"></i><span>Scroll</span></div>
+</section>
+
+
+  <!-- Why Choose Us -->
+  <section style="padding:5rem 0;background:var(--white)">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="section-eyebrow">Why CAMPBEAST</div>
+        <h2 class="section-title">Adventure Made Easy</h2>
+        <p class="section-sub mx-auto">We handle the gear. You handle the memories.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-6 col-md-3"><div class="feature-item"><div class="feature-icon" style="font-size: 2.8rem; min-height: 3.5rem; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;"><i class="bi bi-shield-check"></i></div><div class="feature-title">Sanitized & Inspected</div><div class="feature-desc">Every item cleaned and quality-checked before each rental</div></div></div>
+        <div class="col-6 col-md-3"><div class="feature-item"><div class="feature-icon" style="font-size: 2.8rem; min-height: 3.5rem; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;"><i class="bi bi-truck"></i></div><div class="feature-title">Island-Wide Delivery</div><div class="feature-desc">We deliver and collect from your doorstep or campsite</div></div></div>
+        <div class="col-6 col-md-3"><div class="feature-item"><div class="feature-icon" style="font-size: 2.8rem; min-height: 3.5rem; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;"><i class="bi bi-calendar-check"></i></div><div class="feature-title">Flexible Booking</div><div class="feature-desc">Book from 1 day to months. Modify or cancel anytime</div></div></div>
+        <div class="col-6 col-md-3"><div class="feature-item"><div class="feature-icon" style="font-size: 2.8rem; min-height: 3.5rem; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;"><i class="bi bi-headset"></i></div><div class="feature-title">24/7 Support</div><div class="feature-desc">Our team is always on standby for your adventure needs</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Equipment -->
+  <section style="padding:5rem 0;background:var(--offwhite)">
+    <div class="container">
+      <div class="d-flex align-items-end justify-content-between mb-4 flex-wrap gap-3">
+        <div>
+          <div class="section-eyebrow">Top Picks</div>
+          <h2 class="section-title">Featured Equipment</h2>
+        </div>
+        <a href="#" class="btn-rent-card" onclick="showPage('catalog');setActive('nav-catalog')">View All Gear <i class="bi bi-arrow-right ms-1"></i></a>
+      </div>
+      <div class="row g-4" id="featured-grid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Packages -->
+  <section style="padding:5rem 0;background:var(--white)">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="section-eyebrow">Bundles</div>
+        <h2 class="section-title">Camping Packages</h2>
+        <p class="section-sub mx-auto">Curated gear sets for every type of adventure. Save up to 20% vs. individual items.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div style="background:var(--cream);border-radius:12px;padding:2rem;border:1px solid #e0d8cc;height:100%">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--forest);letter-spacing:0.04em;margin-bottom:0.5rem">Couple  Packege</div>
+            <p style="font-size:0.85rem;color:#777;margin-bottom:1.25rem">Perfect for your first camping experience together. This package includes all the essential gear 
+              for two people, giving you a comfortable and stress-free outdoor stay. Just arrive, relax, and enjoy nature without worrying about setup or equipment</p>
+            <ul style="list-style:none;font-size:0.83rem;color:#555;margin-bottom:1.5rem">
+              <li class="mb-1"><i class="bi bi-check-circle-fill text-moss me-2"></i>2-Person Tent (1)</li>
+              <li class="mb-1"><i class="bi bi-check-circle-fill text-moss me-2"></i>50L Backpack (1)</li>
+              <li class="mb-1"><i class="bi bi-check-circle-fill text-moss me-2"></i>Sleeping Bags (2)</li>
+              <li class="mb-1"><i class="bi bi-check-circle-fill text-moss me-2"></i>Camping Chairs (2)</li>
+              <li class="mb-1"><i class="bi bi-check-circle-fill text-moss me-2"></i>Lantern (1)</li>
+              <li class="mb-1"><i class="bi bi-check-circle-fill text-moss me-2"></i>Basic Cook Set (1)</li>
+               <li class="mb-1"><i class="bi bi-check-circle-fill text-moss me-2"></i>Portable gas stove (1)</li>
+              <li class="mb-1"><i class="bi bi-check-circle-fill text-moss me-2"></i>Power bank (1)</li>
+            </ul>
+            <div class="d-flex align-items-center justify-content-between">
+              <center><div><span style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--bark)">LKR 1,800</span><span style="font-size:0.75rem;color:#aaa"> /day</span></div></center>
+              
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div style="background:var(--forest);border-radius:12px;padding:2rem;border:2px solid var(--sand);height:100%;position:relative">
+            <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--charcoal);font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:4px 16px;border-radius:20px">Most Popular</div>
+            <div style="font-size:2.5rem;margin-bottom:0.75rem">🏔️</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--sand);letter-spacing:0.04em;margin-bottom:0.5rem">Trail Blazer</div>
+            <p style="font-size:0.85rem;color:rgba(255,255,255,0.6);margin-bottom:1.25rem">Our bestseller. Built for 3-5 day adventures with everything included.</p>
+            <ul style="list-style:none;font-size:0.83rem;color:rgba(255,255,255,0.75);margin-bottom:1.5rem">
+              <li class="mb-1"><i class="bi bi-check-circle-fill" style="color:var(--sage)" ></i> <span class="ms-2">4-Person Tent (1)</span></li>
+              <li class="mb-1"><i class="bi bi-check-circle-fill" style="color:var(--sage)"></i> <span class="ms-2">Sleeping Bags (4)</span></li>
+              <li class="mb-1"><i class="bi bi-check-circle-fill" style="color:var(--sage)"></i> <span class="ms-2">Camping Table + 4 Chairs</span></li>
+              <li class="mb-1"><i class="bi bi-check-circle-fill" style="color:var(--sage)"></i> <span class="ms-2">Full Cook Station</span></li>
+              <li class="mb-1"><i class="bi bi-check-circle-fill" style="color:var(--sage)"></i> <span class="ms-2">Hiking Backpacks (4)</span></li>
+              <li class="mb-1"><i class="bi bi-check-circle-fill" style="color:var(--sage)"></i> <span class="ms-2">First Aid Kit</span></li>
+            </ul>
+            <div class="d-flex align-items-center justify-content-between">
+              <div><span style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--sand)">LKR 3,500</span><span style="font-size:0.75rem;color:rgba(255,255,255,0.4)"> /day</span></div>
+              <button class="btn-nav-rent" onclick="showToast('Trail Blazer added to cart!');updateCart()">Book Package</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div style="background:var(--cream);border-radius:12px;padding:2rem;border:1px solid #e0d8cc;height:100%">
+            <div style="font-size:2.5rem;margin-bottom:0.75rem">🧗</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--forest);letter-spacing:0.04em;margin-bottom:0.5rem">Expedition Pro</div>
+            <p style="font-size:0.85rem;color:#777;margin-bottom:1.25rem">For serious adventurers tackling challenging terrain and multi-day routes.</p>
+            <ul style="list-style:none;font-size:0.83rem;color:#555;margin-bottom:1.5rem">
+              <li class="mb-1"><i class="bi bi-check-circle-fill text-moss me-2"></i>4-Season Expedition Tent</li>
+              <li class="mb-1"><i class="bi bi-check-circle-fill text-moss me-2"></i>Sub-zero Sleeping Bags (2)</li>
+              <li class="mb-1"><i class="bi bi-check-circle-fill text-moss me-2"></i>Pro Hiking Backpacks (2)</li>
+              <li class="mb-1"><i class="bi bi-check-circle-fill text-moss me-2"></i>Full Cooking Kit</li>
+              <li class="mb-1"><i class="bi bi-check-circle-fill text-moss me-2"></i>Advanced First Aid Kit</li>
+              <li class="mb-1"><i class="bi bi-check-circle-fill text-moss me-2"></i>Navigation Tools</li>
+            </ul>
+            <div class="d-flex align-items-center justify-content-between">
+              <div><span style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--bark)">LKR 4,800</span><span style="font-size:0.75rem;color:#aaa"> /day</span></div>
+              <button class="btn-rent-card" onclick="showToast('Expedition Pro added to cart!');updateCart()">Book Package</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section style="padding:5rem 0;background:var(--offwhite)">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="section-eyebrow">Reviews</div>
+        <h2 class="section-title">What Campers Say</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4"><div class="testimonial-card"><p class="testimonial-text">I often go hiking alone. I don’t want to buy and carry too much gear. CAMPBEAST is very helpful for me. I can rent only what I need for each trip. The equipment is always good quality. It makes my trips easier and cheaper</p><div class="d-flex align-items-center gap-3"><div style="width:42px;height:42px;border-radius:50%;background:var(--pine);display:flex;align-items:center;justify-content:center;color:var(--sand);font-weight:700;font-size:0.9rem">RK</div><div><div class="testimonial-author">Rasith Kumara</div><div class="testimonial-location">⭐⭐⭐⭐⭐ · Horana</div></div></div></div></div>
+        <div class="col-md-4"><div class="testimonial-card"><p class="testimonial-text">We planned a corporate retreat for our team. There were 14 people in total. CAMPBEAST provided all the camping equipment. Everything was organized very well. The process was simple from start to end. We will definitely use this service again.</p><div class="d-flex align-items-center gap-3"><div style="width:42px;height:42px;border-radius:50%;background:var(--bark);display:flex;align-items:center;justify-content:center;color:var(--sand);font-weight:700;font-size:0.9rem">UK</div><div><div class="testimonial-author">Uththara Kavindi</div><div class="testimonial-location">⭐⭐⭐⭐⭐ · Attanagalla</div></div></div></div></div>
+        <div class="col-md-4"><div class="testimonial-card"><p class="testimonial-text">We rented a camping package for a 4-day trip. Everything arrived on time. The items were very clean and in good condition. The tent was strong and easy to set up. Pickup after the trip was very smooth. We had a great experience.</p><div class="d-flex align-items-center gap-3"><div style="width:42px;height:42px;border-radius:50%;background:var(--moss);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.9rem">JP</div><div><div class="testimonial-author">Janitha Perera</div><div class="testimonial-location">⭐⭐⭐⭐⭐ · Veyangoda</div></div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Preview -->
+  <section style="padding:5rem 0;background:var(--white)">
+    <div class="container">
+      <div class="d-flex align-items-end justify-content-between mb-4 flex-wrap gap-3">
+        <div>
+          <div class="section-eyebrow">Tips & Guides</div>
+          <h2 class="section-title">From the Trail</h2>
+        </div>
+        <a href="#" class="btn-rent-card" onclick="showPage('blog');setActive('nav-blog')">All Articles <i class="bi bi-arrow-right ms-1"></i></a>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4"><div class="blog-card"><div class="blog-card-header" style="background-image:url('data:image/jpeg;base64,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'); background-size:cover; background-position:center;">><span style="font-size:3rem">🏔️</span><span class="blog-tag">Guide</span></div><div class="blog-card-body"><div class="blog-date">June 3, 2025</div><div class="blog-title">The Ultimate Beginner's Guide to Camping in Sri Lanka</div><p class="blog-excerpt">Everything you need to know before your first overnight — from campsite selection to essential packing lists for different regions.</p><a href="#" onclick="showToast('Full article loading...')" style="font-size:0.82rem;color:var(--moss);font-weight:600;text-decoration:none">Read More →</a></div></div></div>
+        <div class="col-md-4"><div class="blog-card"><div class="blog-card-header" style="background-image:url('data:image/jpeg;base64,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'); background-size:cover; background-position:center;">><span style="font-size:3rem">🏔️</span><span class="blog-tag">Guide</span></div><div class="blog-card-body"><div class="blog-date">June 3, 2025</div><div class="blog-title">The Ultimate Beginner's Guide to Camping in Sri Lanka</div><p class="blog-excerpt">Everything you need to know before your first overnight — from campsite selection to essential packing lists for different regions.</p><a href="#" onclick="showToast('Full article loading...')" style="font-size:0.82rem;color:var(--moss);font-weight:600;text-decoration:none">Read More →</a></div></div></div>
+        <div class="col-md-4"><div class="blog-card"><div class="blog-card-header" style="background-image:url('data:image/jpeg;base64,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'); background-size:cover; background-position:center;">><span style="font-size:3rem">🏔️</span><span class="blog-tag">Guide</span></div><div class="blog-card-body"><div class="blog-date">June 3, 2025</div><div class="blog-title">The Ultimate Beginner's Guide to Camping in Sri Lanka</div><p class="blog-excerpt">Everything you need to know before your first overnight — from campsite selection to essential packing lists for different regions.</p><a href="#" onclick="showToast('Full article loading...')" style="font-size:0.82rem;color:var(--moss);font-weight:600;text-decoration:none">Read More →</a></div></div></div>
+        <div class="col-md-4"><div class="blog-card"><div class="blog-card-header" style="background-image:url('data:image/jpeg;base64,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'); background-size:cover; background-position:center;">><span style="font-size:3rem">🏔️</span><span class="blog-tag">Guide</span></div><div class="blog-card-body"><div class="blog-date">June 3, 2025</div><div class="blog-title">The Ultimate Beginner's Guide to Camping in Sri Lanka</div><p class="blog-excerpt">Everything you need to know before your first overnight — from campsite selection to essential packing lists for different regions.</p><a href="#" onclick="showToast('Full article loading...')" style="font-size:0.82rem;color:var(--moss);font-weight:600;text-decoration:none">Read More →</a></div></div></div>
+        </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="dark-banner" style="padding:4.5rem 0">
+    <div class="container text-center">
+      <div class="section-eyebrow" style="color:var(--sage)">Stay Informed</div>
+      <h2 class="section-title light mb-3">Get Adventure Alerts</h2>
+      <p class="section-sub mx-auto mb-4" style="color:rgba(255,255,255,0.55)">New gear arrivals, seasonal deals, and expert camping tips delivered to your inbox.</p>
+      <div class="newsletter-input-group">
+        <input type="email" placeholder="your@email.com">
+        <button class="btn-newsletter" onclick="showToast('Subscribed! Welcome to the herd 🏕')">Subscribe</button>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-home -->
+
+
+<!-- ═══════════════════════ ABOUT PAGE ═══════════════════════ -->
+<div class="page-section" id="page-about">
+  <div class="page-banner">
+    <div class="container">
+      <nav aria-label="breadcrumb"><ol class="breadcrumb mb-2"><li class="breadcrumb-item"><a href="#" onclick="showPage('home')">Home</a></li><li class="breadcrumb-item active">About Us</li></ol></nav>
+      <h1>About CAMPBEAST</h1>
+      <p style="color:rgba(255,255,255,0.65);font-size:1rem;max-width:560px;margin-top:0.5rem">Sri Lanka's most trusted camping equipment rental platform, powered by Travel Hawla.</p>
+    </div>
+  </div>
+
+  <section style="padding:5rem 0;background:var(--white)">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="section-eyebrow">Our Story</div>
+          <h2 class="section-title mb-3">Born from the Trails of Sri Lanka</h2>
+          <p style="color:#666;line-height:1.75;margin-bottom:1rem">CAMPBEAST was founded by a team of 5 members from Travel Hawla, a passionate travel group in Sri Lanka. Our camping journey began in 2021 with our first trip to Chariot Path in Pussellawa. That experience sparked our love for the outdoors and adventure.</p>
+          <p style="color:#666;line-height:1.75;margin-bottom:1rem">After that, we explored many beautiful camping destinations across the island, including Knuckles, Balathuduwa, and Hulangala. Each trip helped us gain more knowledge, experience, and understanding of what campers truly need in the wild.</p>
+          <p style="color:#666;line-height:1.75">From these journeys, we realized a common problem — quality camping gear is expensive and not easily accessible for everyone. With our hands-on experience, we decided to start CAMPBEAST, a camping gear rental service built from real adventure knowledge.</p>
+          <p style="color:#666;line-height:1.75">Today, CAMPBEAST is driven by our passion for nature and our goal to make camping easier, more affordable, and more enjoyable for everyone in Sri Lanka.</p>
+        
+        </div>
+        <div class="col-lg-6">
+          <div class="row g-3">
+            <div class="col-6"><div class="about-stat"><div class="about-stat-num">50+</div><div class="about-stat-label">Gear Items</div></div></div>
+            <div class="col-6"><div class="about-stat"><div class="about-stat-num">56+</div><div class="about-stat-label">Customers Served</div></div></div>
+            <div class="col-6"><div class="about-stat"><div class="about-stat-num">9</div><div class="about-stat-label">Equipment Categories</div></div></div>
+            <div class="col-6"><div class="about-stat"><div class="about-stat-num">4.3★</div><div class="about-stat-label">Average Rating</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:5rem 0;background:var(--offwhite)">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-md-6">
+          <div style="background:var(--forest);border-radius:12px;padding:2.5rem;height:100%">
+            <div style="font-size:2rem;margin-bottom:1rem">🎯</div>
+            <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--sand);letter-spacing:0.04em;margin-bottom:0.75rem">Our Mission</h3>
+            <p style="color:rgba(255,255,255,0.7);line-height:1.75">To democratize outdoor adventure in Sri Lanka by removing the barrier of expensive gear ownership — making quality camping experiences accessible to every person, every budget, and every corner of the island.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div style="background:var(--cream);border-radius:12px;padding:2.5rem;border:1px solid #e0d8cc;height:100%">
+            <div style="font-size:2rem;margin-bottom:1rem">🔭</div>
+            <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--forest);letter-spacing:0.04em;margin-bottom:0.75rem">Our Vision</h3>
+            <p style="color:#666;line-height:1.75">To become Southeast Asia's most trusted outdoor gear rental platform — where adventure seekers know they can find everything they need, exactly when they need it, delivered with care and backed by experts.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:5rem 0;background:var(--white)">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="section-eyebrow">The Team</div>
+        <h2 class="section-title">People Behind CAMPBEAST</h2>
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-6 col-md-3"><div class="team-card"><div class="team-avatar">AW</div><div class="team-name">Ashan Wijayaratne</div><div class="team-role">Co-Founder & CEO</div></div></div>
+        <div class="col-6 col-md-3"><div class="team-card"><div class="team-avatar">MP</div><div class="team-name">Malika Perera</div><div class="team-role">Head of Operations</div></div></div>
+        <div class="col-6 col-md-3"><div class="team-card"><div class="team-avatar">DS</div><div class="team-name">Dinesh Silva</div><div class="team-role">Gear Specialist</div></div></div>
+        <div class="col-6 col-md-3"><div class="team-card"><div class="team-avatar">KF</div><div class="team-name">Kavya Fernando</div><div class="team-role">Customer Experience</div></div></div>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-about -->
+
+
+<!-- ═══════════════════════ EQUIPMENT CATALOG ═══════════════════════ -->
+<div class="page-section" id="page-catalog">
+  <div class="page-banner">
+    <div class="container">
+      <nav aria-label="breadcrumb"><ol class="breadcrumb mb-2"><li class="breadcrumb-item"><a href="#" onclick="showPage('home')">Home</a></li><li class="breadcrumb-item active">Equipment</li></ol></nav>
+      <h1>Browse Equipment</h1>
+      <p style="color:rgba(255,255,255,0.65);font-size:1rem;max-width:560px;margin-top:0.5rem">500+ premium gear items ready to rent. Filter, search, and add to cart.</p>
+    </div>
+  </div>
+
+  <section style="padding:2.5rem 0;background:var(--white);border-bottom:1px solid #eee">
+    <div class="container">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-5">
+          <div class="search-bar-wrap">
+            <i class="bi bi-search" style="color:#bbb"></i>
+            <input type="text" id="catalog-search" placeholder="Search tents, sleeping bags, lanterns..." oninput="filterCatalog()">
+          </div>
+        </div>
+        <div class="col-md-3">
+          <select class="filter-select w-100" id="filter-sort" onchange="filterCatalog()">
+            <option value="">Sort By: Default</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <select class="filter-select w-100" id="filter-avail" onchange="filterCatalog()">
+            <option value="">All Availability</option>
+            <option value="available">In Stock</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <button class="btn-outline-dark-sm w-100" onclick="resetFilters()"><i class="bi bi-arrow-counterclockwise me-1"></i>Reset</button>
+        </div>
+      </div>
+      <div class="categories-scroll mt-3" id="catalog-categories">
+        <button class="category-pill active" onclick="filterByCategory('all',this)">🏕 All Gear</button>
+        <button class="category-pill" onclick="filterByCategory('tents',this)">⛺ Tents</button>
+        <button class="category-pill" onclick="filterByCategory('sleeping',this)">🛌 Sleeping Bags</button>
+        <button class="category-pill" onclick="filterByCategory('chairs',this)">🪑 Camping Chairs</button>
+        <button class="category-pill" onclick="filterByCategory('cooking',this)">🍳 Cooking</button>
+        <button class="category-pill" onclick="filterByCategory('hiking',this)">🥾 Hiking Gear</button>
+        <button class="category-pill" onclick="filterByCategory('lanterns',this)">🔦 Lanterns</button>
+        <button class="category-pill" onclick="filterByCategory('tables',this)">🪵 Camping Tables</button>
+        <button class="category-pill" onclick="filterByCategory('backpacks',this)">🎒 Backpacks</button>
+        <button class="category-pill" onclick="filterByCategory('firstaid',this)">🩺 First Aid</button>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:3rem 0;background:var(--offwhite)">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div style="font-size:0.85rem;color:#888"><span id="catalog-count">0</span> items found</div>
+        <div style="font-size:0.82rem;color:#aaa">Prices per day · Delivery available island-wide</div>
+      </div>
+      <div class="row g-4" id="catalog-grid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+</div><!-- /page-catalog -->
+
+
+<!-- ═══════════════════════ ITEM DETAIL ═══════════════════════ -->
+<div class="page-section" id="page-item-detail">
+  <section style="padding:3rem 0;background:var(--white)">
+    <div class="container">
+      <button onclick="showPage('catalog');setActive('nav-catalog')" style="background:none;border:none;color:var(--moss);font-size:0.85rem;font-weight:600;cursor:pointer;padding:0 0 1.5rem;display:flex;align-items:center;gap:6px"><i class="bi bi-arrow-left"></i> Back to Equipment</button>
+      <div class="row g-5" id="item-detail-content">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+</div><!-- /page-item-detail -->
+
+
+
+
+
+
+    <!-- Main Content -->
+    <div class="dashboard-main" style="flex:1">
+      <!-- Mobile Nav -->
+      <div class="d-lg-none" style="background:var(--forest);padding:0.75rem 1rem;display:flex;gap:0.5rem;overflow-x:auto">
+        <button onclick="switchDashTab('overview')" style="white-space:nowrap;background:rgba(255,255,255,0.1);color:white;border:none;padding:0.4rem 0.9rem;border-radius:20px;font-size:0.78rem;cursor:pointer">Overview</button>
+        <button onclick="switchDashTab('bookings')" style="white-space:nowrap;background:rgba(255,255,255,0.1);color:white;border:none;padding:0.4rem 0.9rem;border-radius:20px;font-size:0.78rem;cursor:pointer">Bookings</button>
+        <button onclick="switchDashTab('profile')" style="white-space:nowrap;background:rgba(255,255,255,0.1);color:white;border:none;padding:0.4rem 0.9rem;border-radius:20px;font-size:0.78rem;cursor:pointer">Profile</button>
+      </div>
+
+      <div style="padding:2rem" id="dash-content">
+        <!-- Populated by switchDashTab -->
+      </div>
+    </div>
+  </div>
+</div><!-- /page-dashboard -->
+
+
+<!-- ═══════════════════════ ADMIN DASHBOARD ═══════════════════════ -->
+<div class="page-section" id="page-admin">
+  <div style="display:flex;min-height:100vh">
+    <div class="dashboard-sidebar admin-sidebar d-none d-lg-block">
+      <div style="padding:1.25rem 1.5rem;margin-bottom:1rem;border-bottom:1px solid rgba(255,255,255,0.08)">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--accent);letter-spacing:0.06em">CAMPBEAST</div>
+        <div style="font-size:0.72rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.1em">Admin Panel</div>
+      </div>
+      <div style="padding:0 0.5rem">
+        <a href="#" class="sidebar-nav-item active" onclick="switchAdminTab('overview')"><i class="bi bi-speedometer2"></i>Dashboard</a>
+        <a href="#" class="sidebar-nav-item" onclick="switchAdminTab('inventory')"><i class="bi bi-box-seam"></i>Inventory</a>
+        <a href="#" class="sidebar-nav-item" onclick="switchAdminTab('bookings')"><i class="bi bi-calendar3-range"></i>Bookings</a>
+        <a href="#" class="sidebar-nav-item" onclick="switchAdminTab('users')"><i class="bi bi-people"></i>Users</a>
+        <a href="#" class="sidebar-nav-item" onclick="switchAdminTab('payments')"><i class="bi bi-credit-card"></i>Payments</a>
+        <a href="#" class="sidebar-nav-item" onclick="switchAdminTab('reviews')"><i class="bi bi-star"></i>Reviews</a>
+        <a href="#" class="sidebar-nav-item" onclick="switchAdminTab('reports')"><i class="bi bi-bar-chart"></i>Reports</a>
+        <div style="height:1px;background:rgba(255,255,255,0.08);margin:0.75rem 1rem"></div>
+        <a href="#" class="sidebar-nav-item" onclick="showPage('home')"><i class="bi bi-arrow-left"></i>View Site</a>
+      </div>
+    </div>
+    <div class="dashboard-main" style="flex:1;background:#f0ede8">
+      <div style="background:var(--charcoal);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between">
+        <h2 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--accent);margin:0;letter-spacing:0.04em">Admin Control Center</h2>
+        <div style="font-size:0.82rem;color:rgba(255,255,255,0.5)">Travel Hawla · CAMPBEAST</div>
+      </div>
+      <div style="padding:2rem" id="admin-content">
+        <!-- Populated by switchAdminTab -->
+      </div>
+    </div>
+  </div>
+</div><!-- /page-admin -->
+
+
+<!-- ═══════════════════════ BLOG PAGE ═══════════════════════ -->
+<div class="page-section" id="page-blog">
+  <div class="page-banner">
+    <div class="container">
+      <nav aria-label="breadcrumb"><ol class="breadcrumb mb-2"><li class="breadcrumb-item"><a href="#" onclick="showPage('home')">Home</a></li><li class="breadcrumb-item active">Blog</li></ol></nav>
+      <h1>Camping Tips & Guides</h1>
+      <p style="color:rgba(255,255,255,0.65);font-size:1rem;margin-top:0.5rem">Expert advice, adventure stories, and gear guides from the CAMPBEAST team.</p>
+    </div>
+  </div>
+  <section style="padding:4rem 0;background:var(--offwhite)">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4"><div class="blog-card"><div class="blog-card-header" style="background:var(--pine)"><span style="font-size:3rem">🏔️</span><span class="blog-tag">Guide</span></div><div class="blog-card-body"><div class="blog-date">June 3, 2025</div><div class="blog-title">The Ultimate Beginner's Guide to Camping in Sri Lanka</div><p class="blog-excerpt">Everything you need to know before your first overnight — from campsite selection to essential packing lists for different regions.</p><a href="#" onclick="showToast('Full article loading...')" style="font-size:0.82rem;color:var(--moss);font-weight:600;text-decoration:none">Read More →</a></div></div></div>
+        <div class="col-md-4"><div class="blog-card"><div class="blog-card-header" style="background:var(--bark)"><span style="font-size:3rem">🌧️</span><span class="blog-tag">Tips</span></div><div class="blog-card-body"><div class="blog-date">May 18, 2025</div><div class="blog-title">Camping in the Rainy Season: The Gear That Keeps You Dry</div><p class="blog-excerpt">Monsoon camping is underrated. Here's the exact kit that'll keep you dry, warm, and smiling through a Sri Lankan downpour.</p><a href="#" onclick="showToast('Full article loading...')" style="font-size:0.82rem;color:var(--moss);font-weight:600;text-decoration:none">Read More →</a></div></div></div>
+        <div class="col-md-4"><div class="blog-card"><div class="blog-card-header" style="background:var(--forest)"><span style="font-size:3rem">🎒</span><span class="blog-tag">Gear</span></div><div class="blog-card-body"><div class="blog-date">May 5, 2025</div><div class="blog-title">How to Pack a Backpack for a 3-Day Trek (With Rental Gear)</div><p class="blog-excerpt">Packing rental gear requires a few extra tricks. We show you exactly how to load a rental pack for maximum comfort on the trail.</p><a href="#" onclick="showToast('Full article loading...')" style="font-size:0.82rem;color:var(--moss);font-weight:600;text-decoration:none">Read More →</a></div></div></div>
+        <div class="col-md-4"><div class="blog-card"><div class="blog-card-header" style="background:var(--moss)"><span style="font-size:3rem">⭐</span><span class="blog-tag">Review</span></div><div class="blog-card-body"><div class="blog-date">April 22, 2025</div><div class="blog-title">Top 5 Camping Spots Near Colombo for a Quick Getaway</div><p class="blog-excerpt">You don't need to travel far for a great night under the stars. These 5 spots are all within 3 hours of Colombo.</p><a href="#" onclick="showToast('Full article loading...')" style="font-size:0.82rem;color:var(--moss);font-weight:600;text-decoration:none">Read More →</a></div></div></div>
+        <div class="col-md-4"><div class="blog-card"><div class="blog-card-header" style="background:#2d4a5a"><span style="font-size:3rem">🔥</span><span class="blog-tag">Tips</span></div><div class="blog-card-body"><div class="blog-date">April 10, 2025</div><div class="blog-title">Camp Cooking 101: Delicious Meals with Minimal Equipment</div><p class="blog-excerpt">Great camp food doesn't require a professional kitchen. These recipes taste incredible with just a single pot and our rental cook set.</p><a href="#" onclick="showToast('Full article loading...')" style="font-size:0.82rem;color:var(--moss);font-weight:600;text-decoration:none">Read More →</a></div></div></div>
+        <div class="col-md-4"><div class="blog-card"><div class="blog-card-header" style="background:#4a3a2a"><span style="font-size:3rem">🧭</span><span class="blog-tag">Adventure</span></div><div class="blog-card-body"><div class="blog-date">March 28, 2025</div><div class="blog-title">A Week in the Knuckles: An Epic Adventure Story</div><p class="blog-excerpt">Our team spent 7 days deep in the Knuckles Range with only rental gear. This is what happened — the good, the wet, and the unforgettable.</p><a href="#" onclick="showToast('Full article loading...')" style="font-size:0.82rem;color:var(--moss);font-weight:600;text-decoration:none">Read More →</a></div></div></div>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-blog -->
+
+
+<!-- ═══════════════════════ CONTACT PAGE ═══════════════════════ -->
+<div class="page-section" id="page-contact">
+  <div class="page-banner">
+    <div class="container">
+      <nav aria-label="breadcrumb"><ol class="breadcrumb mb-2"><li class="breadcrumb-item"><a href="#" onclick="showPage('home')">Home</a></li><li class="breadcrumb-item active">Contact</li></ol></nav>
+      <h1>Get in Touch</h1>
+      <p style="color:rgba(255,255,255,0.65);font-size:1rem;margin-top:0.5rem">We're here to help plan your next adventure. Reach out any time.</p>
+    </div>
+  </div>
+  <section style="padding:5rem 0;background:var(--white)">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-5">
+          <div class="section-eyebrow">Reach Us</div>
+          <h2 class="section-title mb-4">We'd Love to Hear From You</h2>
+          <div class="d-flex flex-column gap-3 mb-4">
+            <div class="contact-info-card"><div class="contact-icon"><i class="bi bi-telephone"></i></div><div><div style="font-weight:700;font-size:0.9rem;color:var(--forest)">Phone</div><div style="font-size:0.85rem;color:#777;margin-top:2px">+94 77 123 4567</div><div style="font-size:0.78rem;color:#aaa">Mon–Sat, 8am–8pm</div></div></div>
+            <div class="contact-info-card"><div class="contact-icon"><i class="bi bi-envelope"></i></div><div><div style="font-weight:700;font-size:0.9rem;color:var(--forest)">Email</div><div style="font-size:0.85rem;color:#777;margin-top:2px">hello@campbeast.lk</div><div style="font-size:0.78rem;color:#aaa">We reply within 2 hours</div></div></div>
+            <div class="contact-info-card"><div class="contact-icon"><i class="bi bi-geo-alt"></i></div><div><div style="font-weight:700;font-size:0.9rem;color:var(--forest)">Warehouse & Pickup</div><div style="font-size:0.85rem;color:#777;margin-top:2px">42 Dharmapala Mawatha, Rajagiriya, Colombo 10</div></div></div>
+            <div class="contact-info-card" style="background:rgba(37,211,102,0.06);border-color:rgba(37,211,102,0.2)"><div class="contact-icon" style="background:rgba(37,211,102,0.12);color:#1a9e4a"><i class="bi bi-whatsapp"></i></div><div><div style="font-weight:700;font-size:0.9rem;color:#1a9e4a">WhatsApp Us</div><div style="font-size:0.85rem;color:#777;margin-top:2px">+94 77 123 4567</div><a href="https://wa.me/94771234567" target="_blank" style="font-size:0.82rem;color:#1a9e4a;font-weight:600;text-decoration:none">Chat Now →</a></div></div>
+          </div>
+          <div><div style="font-weight:700;font-size:0.88rem;color:var(--forest);margin-bottom:0.75rem">Follow Our Adventures</div><div><a href="#" class="social-icon" style="color:var(--charcoal)"><i class="bi bi-instagram"></i></a><a href="#" class="social-icon" style="color:var(--charcoal)"><i class="bi bi-facebook"></i></a><a href="#" class="social-icon" style="color:var(--charcoal)"><i class="bi bi-youtube"></i></a><a href="#" class="social-icon" style="color:var(--charcoal)"><i class="bi bi-tiktok"></i></a></div></div>
+        </div>
+        <div class="col-lg-7">
+          <div style="background:var(--cream);border-radius:12px;padding:2.5rem;border:1px solid #e0d8cc">
+            <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--forest);letter-spacing:0.04em;margin-bottom:1.5rem">Send a Message</h3>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label-cb">Your Name</label><input type="text" class="form-input-cb" placeholder="Ashan Wijayaratne"></div>
+              <div class="col-md-6"><label class="form-label-cb">Email Address</label><input type="email" class="form-input-cb" placeholder="you@example.com"></div>
+              <div class="col-12"><label class="form-label-cb">Subject</label><input type="text" class="form-input-cb" placeholder="Inquiry about tent rental for next weekend"></div>
+              <div class="col-12"><label class="form-label-cb">Message</label><textarea class="form-input-cb" rows="5" placeholder="Tell us what you need..."></textarea></div>
+              <div class="col-12"><button class="btn-confirm" onclick="showToast('Message sent! We\'ll get back to you within 2 hours.')">Send Message <i class="bi bi-send ms-1"></i></button></div>
+            </div>
+          </div>
+          <!-- Map Placeholder -->
+          <div style="background:var(--forest);border-radius:12px;height:220px;margin-top:1.5rem;display:flex;align-items:center;justify-content:center;opacity:0.85">
+            <div style="text-align:center;color:rgba(255,255,255,0.6)"><i class="bi bi-geo-alt-fill" style="font-size:2.5rem;display:block;margin-bottom:0.5rem;color:var(--sand)"></i><div style="font-size:0.88rem">42 Dharmapala Mawatha, Rajagiriya</div><div style="font-size:0.78rem;opacity:0.6;margin-top:4px">Google Maps · Open in App</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-contact -->
+
+
+<!-- ═══════════════════════ FAQ PAGE ═══════════════════════ -->
+<div class="page-section" id="page-faq">
+  <div class="page-banner">
+    <div class="container">
+      <nav aria-label="breadcrumb"><ol class="breadcrumb mb-2"><li class="breadcrumb-item"><a href="#" onclick="showPage('home')">Home</a></li><li class="breadcrumb-item active">FAQ</li></ol></nav>
+      <h1>Frequently Asked Questions</h1>
+      <p style="color:rgba(255,255,255,0.65);font-size:1rem;margin-top:0.5rem">Everything you need to know about renting from CAMPBEAST.</p>
+    </div>
+  </div>
+  <section style="padding:5rem 0;background:var(--offwhite)">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="mb-4">
+            <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--moss);letter-spacing:0.04em;margin-bottom:1rem">🏕 Rentals</h3>
+            <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">How do I place a rental booking?<i class="bi bi-chevron-down"></i></div><div class="faq-answer">Simply browse our equipment catalog, add items to your cart, and proceed to checkout. You'll select your start and end dates, confirm the booking summary, and complete payment. You'll receive a confirmation email within minutes.</div></div>
+            <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">What is the minimum rental period?<i class="bi bi-chevron-down"></i></div><div class="faq-answer">Our minimum rental period is 1 day. We also offer weekly and monthly rates with discounts for longer bookings.</div></div>
+            <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Can I extend my rental period?<i class="bi bi-chevron-down"></i></div><div class="faq-answer">Yes! Contact us at least 24 hours before your scheduled return date and we'll extend your booking subject to availability. Extensions are charged at the daily rate.</div></div>
+            <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">What if the gear arrives damaged?<i class="bi bi-chevron-down"></i></div><div class="faq-answer">All items are inspected and photographed before dispatch. If you receive damaged or faulty equipment, contact us immediately with photos. We'll arrange a replacement within 24 hours or issue a full refund for that item.</div></div>
+          </div>
+          <div class="mb-4">
+            <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--moss);letter-spacing:0.04em;margin-bottom:1rem">💳 Payments</h3>
+            <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">What payment methods do you accept?<i class="bi bi-chevron-down"></i></div><div class="faq-answer">We accept all major credit/debit cards, bank transfers, and popular payment apps including PayHere and FriMi. Cash on delivery is available for Colombo area bookings above LKR 5,000.</div></div>
+            <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Is there a security deposit?<i class="bi bi-chevron-down"></i></div><div class="faq-answer">A refundable security deposit of 50% of the rental value is required for bookings over LKR 10,000. This is returned in full within 3 business days of the gear's safe return.</div></div>
+          </div>
+          <div class="mb-4">
+            <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--moss);letter-spacing:0.04em;margin-bottom:1rem">🚚 Delivery & Returns</h3>
+            <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">Do you deliver island-wide?<i class="bi bi-chevron-down"></i></div><div class="faq-answer">Yes! We deliver to all 25 districts in Sri Lanka. Delivery to Colombo and suburbs is free for orders above LKR 5,000. Other areas have a delivery fee based on distance. Remote locations may require 48-hour advance booking.</div></div>
+            <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">How do I return the equipment?<i class="bi bi-chevron-down"></i></div><div class="faq-answer">We'll collect the equipment from the address you specify on your return date. Make sure all items are packed as received. You can also drop off at our Rajagiriya warehouse during business hours.</div></div>
+          </div>
+          <div>
+            <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--moss);letter-spacing:0.04em;margin-bottom:1rem">↩ Refunds & Cancellations</h3>
+            <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">What is your cancellation policy?<i class="bi bi-chevron-down"></i></div><div class="faq-answer">Cancellations made 48+ hours before the start date receive a full refund. Cancellations within 24–48 hours receive a 50% refund. Cancellations less than 24 hours before start are non-refundable, but we'll issue store credit valid for 6 months.</div></div>
+            <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">How long do refunds take?<i class="bi bi-chevron-down"></i></div><div class="faq-answer">Refunds are processed within 3–5 business days back to your original payment method. For bank transfers, allow up to 7 business days.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-faq -->
+
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<footer id="site-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand">CAMP<span>BEAST</span></div>
+        <div style="font-size:0.68rem;color:var(--sage);letter-spacing:0.1em;text-transform:uppercase;margin-top:2px">Powered by Travel Hawla</div>
+        <p class="footer-desc">Sri Lanka's most trusted camping equipment rental platform. Quality gear, island-wide delivery, adventure guaranteed.</p>
+        <div class="mt-3">
+          <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Equipment</div>
+        <a href="#" onclick="filterByCategory('tents',null);showPage('catalog')" class="footer-link">Tents</a>
+        <a href="#" onclick="filterByCategory('sleeping',null);showPage('catalog')" class="footer-link">Sleeping Bags</a>
+        <a href="#" onclick="filterByCategory('cooking',null);showPage('catalog')" class="footer-link">Cooking Sets</a>
+        <a href="#" onclick="filterByCategory('hiking',null);showPage('catalog')" class="footer-link">Hiking Gear</a>
+        <a href="#" onclick="filterByCategory('backpacks',null);showPage('catalog')" class="footer-link">Backpacks</a>
+        <a href="#" onclick="showPage('catalog')" class="footer-link">All Gear</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Company</div>
+        <a href="#" onclick="showPage('about')" class="footer-link">About Us</a>
+        <a href="#" onclick="showPage('blog')" class="footer-link">Blog</a>
+        <a href="#" onclick="showPage('contact')" class="footer-link">Contact</a>
+        <a href="#" onclick="showPage('faq')" class="footer-link">FAQ</a>
+        <a href="#" class="footer-link">Careers</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Store Locations</div>
+        <a href="#" onclick="switchAuthTab('signup');showPage('auth')" class="footer-link">Nittambuwa</a>
+        <a href="#" onclick="showPage('dashboard')" class="footer-link">Horana</a>
+      
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Contact</div>
+        <a href="tel:+94771234567" class="footer-link"><i class="bi bi-telephone me-1"></i>+94 77 123 4567</a>
+        <a href="mailto:hello@campbeast.lk" class="footer-link"><i class="bi bi-envelope me-1"></i>hello@campbeast.lk</a>
+        <a href="https://wa.me/94771234567" target="_blank" class="footer-link"><i class="bi bi-whatsapp me-1"></i>WhatsApp</a>
+        <div style="font-size:0.78rem;color:rgba(255,255,255,0.3);margin-top:0.75rem">Rajagiriya, Colombo 10<br>Mon–Sat · 8am–8pm</div>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div>© 2025 CAMPBEAST · Powered by Travel Hawla. All rights reserved.</div>
+      <div><a href="#" style="color:rgba(255,255,255,0.3);text-decoration:none;font-size:0.78rem">Privacy Policy</a> · <a href="#" style="color:rgba(255,255,255,0.3);text-decoration:none;font-size:0.78rem">Terms of Service</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/94771234567" target="_blank" class="whatsapp-float" title="Chat with us on WhatsApp">
+  <i class="bi bi-whatsapp"></i>
+</a>
+<div class="whatsapp-label">Chat on WhatsApp</div>
+
+
+
+
+<!-- Toast -->
+<div class="toast-cb" id="toast-cb"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ═══ DATA ═══
+const equipmentData = [
+  { id:1, name:'2-Person Dome Tent', category:'tents', icon:'⛺', desc:'Lightweight waterproof dome tent with easy setup. Perfect for couples or solo campers wanting extra space.', price:850, stock:12, rating:4.8, reviews:142, available:true, tags:['Waterproof','Easy Setup','Carry Bag'] },
+  { id:2, name:'4-Person Family Tent', category:'tents', icon:'🏕️', desc:'Spacious family tent with two separate rooms, excellent ventilation, and full rainfly coverage.', price:1200, stock:8, rating:4.7, reviews:98, available:true, tags:['Family Size','Dual Room','Storm Proof'] },
+  { id:3, name:'6-Person Group Tent', category:'tents', icon:'⛺', desc:'Large group tent ideal for family reunions or friend trips. Quick-pitch system with colour-coded poles.', price:1800, stock:5, rating:4.6, reviews:67, available:true, tags:['Large Capacity','Quick Pitch'] },
+  { id:4, name:'Ultralight Backpacking Tent', category:'tents', icon:'⛺', desc:'Sub-1.5kg ultralight tent for the serious trekker. Minimal footprint, maximum protection.', price:1100, stock:3, rating:4.9, reviews:88, available:true, tags:['Ultralight','Solo/Duo','Expedition'] },
+  { id:5, name:'3-Season Sleeping Bag', category:'sleeping', icon:'🛌', desc:'Comfortable and compact sleeping bag rated to 5°C. Fits adults up to 185cm.', price:450, stock:25, rating:4.7, reviews:203, available:true, tags:['5°C Rating','Compact','Side Zip'] },
+  { id:6, name:'Sub-Zero Sleeping Bag', category:'sleeping', icon:'🛌', desc:'Extreme weather sleeping bag rated to -15°C. Built for Horton Plains and high-altitude cold nights.', price:750, stock:10, rating:4.9, reviews:74, available:true, tags:['-15°C','Down Fill','Waterproof Shell'] },
+  { id:7, name:'Camping Chair — Lightweight', category:'chairs', icon:'🪑', desc:'Foldable camp chair with armrests and carry bag. Holds up to 120kg. Perfect for fireside evenings.', price:250, stock:30, rating:4.5, reviews:156, available:true, tags:['Foldable','Armrests','Carry Bag'] },
+  { id:8, name:'Camping Chair — Deluxe Rocker', category:'chairs', icon:'🪑', desc:'Comfortable rocking camp chair with back support and cup holder. The throne you deserve.', price:380, stock:12, rating:4.8, reviews:89, available:true, tags:['Rocking','Cup Holder','Heavy Duty'] },
+  { id:9, name:'2-Burner Gas Stove', category:'cooking', icon:'🍳', desc:'Reliable 2-burner propane stove with windshields. Boils 1L of water in under 3 minutes.', price:400, stock:18, rating:4.6, reviews:121, available:true, tags:['2 Burner','Windshield','Piezo Ignition'] },
+  { id:10, name:'Complete Cook Set (6-Person)', category:'cooking', icon:'🥘', desc:'Full stainless steel cook set: 2 pots, 1 pan, plates, mugs, utensils for 6 people. Nests compactly.', price:600, stock:14, rating:4.8, reviews:95, available:true, tags:['6-Person','Nesting','Stainless Steel'] },
+  { id:11, name:'Trekking Poles (Pair)', category:'hiking', icon:'🥾', desc:'Adjustable aluminium trekking poles with cork grips and anti-shock springs. Collapsible to 65cm.', price:300, stock:20, rating:4.7, reviews:178, available:true, tags:['Anti-Shock','Adjustable','Compact'] },
+  { id:12, name:'Waterproof Trail Boots — Size Range', category:'hiking', icon:'👢', desc:'Leather hiking boots with Gore-Tex lining. Sizes 36–46 available. Great ankle support for rocky trails.', price:600, stock:8, rating:4.8, reviews:112, available:true, tags:['Gore-Tex','All Sizes','Ankle Support'] },
+  { id:13, name:'LED Lantern — Solar + Battery', category:'lanterns', icon:'🔦', desc:'Bright 300-lumen lantern with solar charging, USB output, and collapsible design. Waterproof.', price:280, stock:22, rating:4.9, reviews:231, available:true, tags:['Solar','USB Charging','Waterproof'] },
+  { id:14, name:'Headlamp — 400 Lumen', category:'lanterns', icon:'🔦', desc:'High-lumen headlamp with red night mode, rechargeable battery, and adjustable strap.', price:200, stock:35, rating:4.7, reviews:189, available:true, tags:['Rechargeable','Red Mode','IPX6'] },
+  { id:15, name:'Folding Camping Table', category:'tables', icon:'🪵', desc:'Aluminium folding table 120×60cm. Folds in half with carry handle. Holds up to 50kg.', price:450, stock:15, rating:4.6, reviews:86, available:true, tags:['Aluminium','Foldable','50kg Capacity'] },
+  { id:16, name:'Roll-Top Camping Table (Compact)', category:'tables', icon:'🪵', desc:'Ultra-portable roll-top table that packs to the size of a water bottle. 80×50cm surface.', price:320, stock:10, rating:4.8, reviews:54, available:true, tags:['Ultralight','Roll-Top','Compact'] },
+  { id:17, name:'30L Day Hiking Pack', category:'backpacks', icon:'🎒', desc:'Ergonomic 30L day pack with hydration sleeve, multiple pockets, and rain cover.', price:400, stock:20, rating:4.7, reviews:147, available:true, tags:['30L','Rain Cover','Hydration Ready'] },
+  { id:18, name:'65L Expedition Backpack', category:'backpacks', icon:'🎒', desc:'Full-featured 65L expedition pack with aluminium frame, hip belt, and adjustable torso fit.', price:700, stock:10, rating:4.9, reviews:93, available:true, tags:['65L','Frame Support','Multi-Day'] },
+  { id:19, name:'Comprehensive First Aid Kit', category:'firstaid', icon:'🩺', desc:'80-piece wilderness first aid kit with guide. Covers cuts, burns, sprains, insect bites, and more.', price:350, stock:25, rating:4.9, reviews:201, available:true, tags:['80 Piece','Wilderness','Waterproof Case'] },
+  { id:20, name:'Emergency Bivvy & Whistle Kit', category:'firstaid', icon:'🆘', desc:'Emergency shelter + signalling kit. Includes thermal bivvy, loud whistle, fire starter, and mirror.', price:250, stock:18, rating:4.8, reviews:74, available:true, tags:['Survival','Emergency','Compact'] },
+];
+
+let cart = [];
+let currentCategory = 'all';
+let currentItem = null;
+
+// ═══ PAGE NAVIGATION ═══
+function showPage(name) {
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('page-' + name);
+  if(el) {
+    el.classList.add('active');
+    // Hide footer for dashboard/admin
+    const footer = document.getElementById('site-footer');
+    if(name === 'dashboard' || name === 'admin') {
+      footer.style.display = 'none';
+    } else {
+      footer.style.display = 'block';
+    }
+    window.scrollTo(0, 0);
+  }
+  if(name === 'catalog') renderCatalog(equipmentData);
+  if(name === 'home') renderFeatured();
+  if(name === 'dashboard') { switchDashTab('overview'); }
+  if(name === 'admin') { switchAdminTab('overview'); }
+}
+
+function setActive(id) {
+  document.querySelectorAll('.nav-link-cb').forEach(l => l.classList.remove('active'));
+  const el = document.getElementById(id);
+  if(el) el.classList.add('active');
+}
+
+function toggleMobileMenu() {
+  const m = document.getElementById('mobile-menu');
+  m.style.display = m.style.display === 'none' ? 'block' : 'none';
+}
+
+// ═══ EQUIPMENT RENDERING ═══
+function renderStars(rating) {
+  let s = '';
+  for(let i=1;i<=5;i++) s += `<i class="bi bi-star${i<=Math.round(rating)?'-fill star-filled':''}"></i>`;
+  return s;
+}
+
+function renderCard(item, mode='catalog') {
+  return `<div class="col-sm-6 col-lg-${mode==='featured'?'3':'4'}" id="item-col-${item.id}">
+    <div class="equipment-card" onclick="openItemDetail(${item.id})">
+      <div class="equipment-card-img">${item.icon}</div>
+      <div class="equipment-card-body">
+        <span class="equipment-category-badge">${categoryLabel(item.category)}</span>
+        <div class="equipment-name">${item.name}</div>
+        <p class="equipment-desc">${item.desc.slice(0,80)}...</p>
+        <div class="d-flex justify-content-between align-items-end mb-2">
+          <div>
+            <div class="equipment-price">LKR ${item.price.toLocaleString()}<span> /day</span></div>
+            <div class="equipment-rating">${renderStars(item.rating)} <span class="count">(${item.reviews})</span></div>
+          </div>
+          <span class="stock-badge ${item.stock>5?'in-stock':'low-stock'}">${item.stock>5?'In Stock':'Only '+item.stock+' left'}</span>
+        </div>
+        <div class="d-flex gap-2" onclick="event.stopPropagation()">
+          <button class="btn-rent-card" onclick="openBookingModal(${item.id})">Rent Now</button>
+          <button class="btn-outline-dark-sm" onclick="addToCart(${item.id})"><i class="bi bi-bag-plus"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function categoryLabel(cat) {
+  const map = {tents:'Tents',sleeping:'Sleeping Bags',chairs:'Chairs',cooking:'Cooking',hiking:'Hiking',lanterns:'Lanterns',tables:'Tables',backpacks:'Backpacks',firstaid:'First Aid'};
+  return map[cat] || cat;
+}
+
+function renderFeatured() {
+  const featured = equipmentData.filter((_,i) => i < 4);
+  document.getElementById('featured-grid').innerHTML = featured.map(i => renderCard(i,'featured')).join('');
+}
+
+function renderCatalog(items) {
+  document.getElementById('catalog-grid').innerHTML = items.length ? items.map(i => renderCard(i,'catalog')).join('') : '<div class="col-12 text-center py-5" style="color:#aaa;font-size:1.1rem">No items match your search. Try adjusting filters.</div>';
+  document.getElementById('catalog-count').textContent = items.length;
+}
+
+function filterCatalog() {
+  let items = [...equipmentData];
+  if(currentCategory !== 'all') items = items.filter(i => i.category === currentCategory);
+  const q = document.getElementById('catalog-search').value.toLowerCase();
+  if(q) items = items.filter(i => i.name.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q) || i.category.toLowerCase().includes(q));
+  const avail = document.getElementById('filter-avail').value;
+  if(avail === 'available') items = items.filter(i => i.stock > 0);
+  const sort = document.getElementById('filter-sort').value;
+  if(sort === 'price-asc') items.sort((a,b) => a.price - b.price);
+  else if(sort === 'price-desc') items.sort((a,b) => b.price - a.price);
+  else if(sort === 'rating') items.sort((a,b) => b.rating - a.rating);
+  else if(sort === 'name') items.sort((a,b) => a.name.localeCompare(b.name));
+  renderCatalog(items);
+}
+
+function filterByCategory(cat, btn) {
+  currentCategory = cat;
+  document.querySelectorAll('.category-pill').forEach(p => p.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  filterCatalog();
+}
+
+function resetFilters() {
+  currentCategory = 'all';
+  document.getElementById('catalog-search').value = '';
+  document.getElementById('filter-sort').value = '';
+  document.getElementById('filter-avail').value = '';
+  document.querySelectorAll('.category-pill').forEach((p,i) => { if(i===0) p.classList.add('active'); else p.classList.remove('active'); });
+  renderCatalog(equipmentData);
+}
+
+// ═══ ITEM DETAIL ═══
+function openItemDetail(id) {
+  currentItem = equipmentData.find(i => i.id === id);
+  if(!currentItem) return;
+  const related = equipmentData.filter(i => i.category === currentItem.category && i.id !== id).slice(0,4);
+  document.getElementById('item-detail-content').innerHTML = `
+    <div class="col-lg-6">
+      <div class="item-big-icon">${currentItem.icon}</div>
+      <div class="d-flex gap-2 mt-3">
+        ${[currentItem.icon,'🏕️','📦','🎯'].map((ic,idx) => `<div class="item-thumb ${idx===0?'active':''}">${ic}</div>`).join('')}
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <span class="equipment-category-badge mb-2">${categoryLabel(currentItem.category)}</span>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--forest);letter-spacing:0.03em;line-height:1.05;margin-bottom:0.5rem">${currentItem.name}</h1>
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <div class="equipment-rating" style="font-size:1rem">${renderStars(currentItem.rating)} <span style="font-weight:700;color:var(--charcoal)">${currentItem.rating}</span></div>
+        <span style="font-size:0.85rem;color:#aaa">${currentItem.reviews} reviews</span>
+        <span class="stock-badge ${currentItem.stock>5?'in-stock':'low-stock'}">${currentItem.stock>5?'In Stock':'Only '+currentItem.stock+' left'}</span>
+      </div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--bark);letter-spacing:0.03em;margin-bottom:0.25rem">LKR ${currentItem.price.toLocaleString()}<span style="font-family:'Inter',sans-serif;font-size:1rem;font-weight:500;color:#aaa"> per day</span></div>
+      <p style="color:#666;line-height:1.75;margin-bottom:1.5rem">${currentItem.desc}</p>
+      <div class="d-flex flex-wrap gap-2 mb-1.5rem">
+        ${currentItem.tags.map(t => `<span style="background:rgba(74,124,63,0.1);color:var(--pine);font-size:0.75rem;font-weight:600;padding:4px 12px;border-radius:20px">${t}</span>`).join('')}
+      </div>
+      <div style="background:var(--cream);border-radius:8px;padding:1.25rem;margin:1.5rem 0">
+        <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--forest);margin-bottom:0.75rem">Quick Booking</div>
+        <div class="row g-2">
+          <div class="col-6"><label class="form-label-cb">Start Date</label><input type="date" class="form-input-cb" id="quick-start"></div>
+          <div class="col-6"><label class="form-label-cb">End Date</label><input type="date" class="form-input-cb" id="quick-end"></div>
+        </div>
+      </div>
+      <div class="d-flex gap-3">
+        <button class="btn-confirm" style="flex:2" onclick="openBookingModal(${currentItem.id})">Rent Now</button>
+        <button class="btn-outline-dark-sm" style="flex:1" onclick="addToCart(${currentItem.id});showToast('${currentItem.name} added to cart!')"><i class="bi bi-bag-plus me-1"></i>Add to Cart</button>
+      </div>
+      <div style="margin-top:2rem">
+        <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--forest);margin-bottom:1rem">Customer Reviews</div>
+        ${[{name:'Chathu R.',stars:5,text:'Excellent condition, arrived clean and on time. The tent was easy to set up even in low light.',date:'June 1, 2025'},{name:'Malini S.',stars:5,text:'Used it for 5 days at Horton Plains. Zero issues, very sturdy. Great value for the price.',date:'May 22, 2025'},{name:'Isuru W.',stars:4,text:'Good quality gear. Delivery was a little late but the driver called ahead. Would rent again.',date:'May 10, 2025'}].map(r => `
+          <div class="review-card">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div><div class="reviewer-name">${r.name}</div><div class="equipment-rating" style="font-size:0.85rem">${renderStars(r.stars)}</div></div>
+              <div class="review-date">${r.date}</div>
+            </div>
+            <p style="font-size:0.87rem;color:#666;line-height:1.6;margin:0">${r.text}</p>
+          </div>`).join('')}
+      </div>
+    </div>
+    ${related.length ? `<div class="col-12 mt-3"><div style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--forest);letter-spacing:0.03em;margin-bottom:1rem">Related Equipment</div><div class="row g-3">${related.map(i => renderCard(i,'catalog')).join('')}</div></div>` : ''}
+  `;
+  showPage('item-detail');
+}
+
+
+
+
+
+// ═══ FAQ TOGGLE ═══
+function toggleFaq(el) {
+  const answer = el.nextElementSibling;
+  const icon = el.querySelector('i');
+  if(answer.classList.contains('open')) {
+    answer.classList.remove('open');
+    icon.className = 'bi bi-chevron-down';
+  } else {
+    document.querySelectorAll('.faq-answer.open').forEach(a => { a.classList.remove('open'); a.previousElementSibling.querySelector('i').className = 'bi bi-chevron-down'; });
+    answer.classList.add('open');
+    icon.className = 'bi bi-chevron-up';
+  }
+}
+
+// ═══ TOAST ═══
+function showToast(msg) {
+  const t = document.getElementById('toast-cb');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ═══ INIT ═══
+(function init() {
+  renderFeatured();
+  renderCatalog(equipmentData);
+  // Set default dates for modals
+  const today = new Date().toISOString().split('T')[0];
+  const startEl = document.getElementById('modal-start');
+  const endEl = document.getElementById('modal-end');
+  if(startEl) startEl.value = today;
+  if(endEl) endEl.value = new Date(Date.now()+86400000).toISOString().split('T')[0];
+})();
+</script>
+</body>
+</html>
