@@ -903,6 +903,56 @@
     }
   }
 
+
+
+
+
+
+
+
+
+
+  /* Image Box eke background eka saha padding eka */
+.equipment-card-img-box {
+  background-color: #F8F5F2; /* E light beige/pink wage color eka */
+  width: 100%;
+  height: 200px; /* Box eke height eka (uba kamathi nam wenas karapan) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top-left-radius: 8px; /* Card eke shape ekata galapenna */
+  border-top-right-radius: 8px;
+  overflow: hidden; /* Eliyata yana ewa kapila yanna */
+  padding: 20px; /* Image eka gawenna nathi wenna border ekata */
+}
+
+/* Image eka responsive kirima */
+.equipment-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain; /* Me nisa image eka crop wenne na, box eka athule fit wenawa */
+  transition: transform 0.3s ease; /* Podi animation ekak */
+}
+
+/* Mouse eka yawwama poddak loku wenna (Optional) */
+.equipment-card:hover .equipment-img {
+  transform: scale(1.05);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </style>
 </head>
 <body>
@@ -1181,14 +1231,18 @@
           <div style="background:var(--forest);border-radius:12px;padding:2.5rem;height:100%">
             <div style="font-size:2rem;margin-bottom:1rem">🎯</div>
             <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--sand);letter-spacing:0.04em;margin-bottom:0.75rem">Our Mission</h3>
-            <p style="color:rgba(255,255,255,0.7);line-height:1.75">To democratize outdoor adventure in Sri Lanka by removing the barrier of expensive gear ownership — making quality camping experiences accessible to every person, every budget, and every corner of the island.</p>
+            <p style="color:rgba(255,255,255,0.7);line-height:1.75">To make camping and outdoor adventures accessible to everyone in Sri Lanka by providing 
+              affordable, reliable, and high-quality camping gear, backed by real experience, local knowledge, and a passion for the outdoors.
+            </p>
           </div>
         </div>
         <div class="col-md-6">
           <div style="background:var(--cream);border-radius:12px;padding:2.5rem;border:1px solid #e0d8cc;height:100%">
             <div style="font-size:2rem;margin-bottom:1rem">🔭</div>
             <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--forest);letter-spacing:0.04em;margin-bottom:0.75rem">Our Vision</h3>
-            <p style="color:#666;line-height:1.75">To become Southeast Asia's most trusted outdoor gear rental platform — where adventure seekers know they can find everything they need, exactly when they need it, delivered with care and backed by experts.</p>
+            <p style="color:#666;line-height:1.75">To inspire more people to explore Sri Lanka’s natural beauty by becoming the country's most trusted camping gear
+               rental and outdoor adventure partner, helping every adventurer create safe, memorable, and affordable experiences in nature.
+            </p>
           </div>
         </div>
       </div>
@@ -1202,10 +1256,11 @@
         <h2 class="section-title">People Behind CAMPBEAST</h2>
       </div>
       <div class="row g-4 justify-content-center">
-        <div class="col-6 col-md-3"><div class="team-card"><div class="team-avatar">AW</div><div class="team-name">Ashan Wijayaratne</div><div class="team-role">Co-Founder & CEO</div></div></div>
-        <div class="col-6 col-md-3"><div class="team-card"><div class="team-avatar">MP</div><div class="team-name">Malika Perera</div><div class="team-role">Head of Operations</div></div></div>
-        <div class="col-6 col-md-3"><div class="team-card"><div class="team-avatar">DS</div><div class="team-name">Dinesh Silva</div><div class="team-role">Gear Specialist</div></div></div>
-        <div class="col-6 col-md-3"><div class="team-card"><div class="team-avatar">KF</div><div class="team-name">Kavya Fernando</div><div class="team-role">Customer Experience</div></div></div>
+        <div class="col-6 col-md-3"><div class="team-card"><div class="team-avatar">NM</div><div class="team-name">Nadun Mahawaththa</div><div class="team-role">Co-Founder & CEO</div></div></div>
+        <div class="col-6 col-md-3"><div class="team-card"><div class="team-avatar">IM</div><div class="team-name">Isuru Malinga</div><div class="team-role">Co-Founder</div></div></div>
+        <div class="col-6 col-md-3"><div class="team-card"><div class="team-avatar">LS</div><div class="team-name">Lakshan Sandaruwan</div><div class="team-role">Co-Founder</div></div></div>
+        <div class="col-6 col-md-3"><div class="team-card"><div class="team-avatar">TT</div><div class="team-name">Thushudu Thimasha</div><div class="team-role">Co-Founder</div></div></div>
+        <div class="col-6 col-md-3"><div class="team-card"><div class="team-avatar">HM</div><div class="team-name">Hasindu Malinga</div><div class="team-role">Co-Founder</div></div></div>      
       </div>
     </div>
   </section>
@@ -1218,7 +1273,7 @@
     <div class="container">
       <nav aria-label="breadcrumb"><ol class="breadcrumb mb-2"><li class="breadcrumb-item"><a href="#" onclick="showPage('home')">Home</a></li><li class="breadcrumb-item active">Equipment</li></ol></nav>
       <h1>Browse Equipment</h1>
-      <p style="color:rgba(255,255,255,0.65);font-size:1rem;max-width:560px;margin-top:0.5rem">500+ premium gear items ready to rent. Filter, search, and add to cart.</p>
+      <p style="color:rgba(255,255,255,0.65);font-size:1rem;max-width:560px;margin-top:0.5rem">50+ premium gear items ready to rent. Filter, search, and add to cart.</p>
     </div>
   </div>
 
@@ -1240,12 +1295,7 @@
             <option value="name">Name A–Z</option>
           </select>
         </div>
-        <div class="col-md-2">
-          <select class="filter-select w-100" id="filter-avail" onchange="filterCatalog()">
-            <option value="">All Availability</option>
-            <option value="available">In Stock</option>
-          </select>
-        </div>
+        
         <div class="col-md-2">
           <button class="btn-outline-dark-sm w-100" onclick="resetFilters()"><i class="bi bi-arrow-counterclockwise me-1"></i>Reset</button>
         </div>
@@ -1295,55 +1345,10 @@
 
 
 
-
-    <!-- Main Content -->
-    <div class="dashboard-main" style="flex:1">
-      <!-- Mobile Nav -->
-      <div class="d-lg-none" style="background:var(--forest);padding:0.75rem 1rem;display:flex;gap:0.5rem;overflow-x:auto">
-        <button onclick="switchDashTab('overview')" style="white-space:nowrap;background:rgba(255,255,255,0.1);color:white;border:none;padding:0.4rem 0.9rem;border-radius:20px;font-size:0.78rem;cursor:pointer">Overview</button>
-        <button onclick="switchDashTab('bookings')" style="white-space:nowrap;background:rgba(255,255,255,0.1);color:white;border:none;padding:0.4rem 0.9rem;border-radius:20px;font-size:0.78rem;cursor:pointer">Bookings</button>
-        <button onclick="switchDashTab('profile')" style="white-space:nowrap;background:rgba(255,255,255,0.1);color:white;border:none;padding:0.4rem 0.9rem;border-radius:20px;font-size:0.78rem;cursor:pointer">Profile</button>
-      </div>
-
-      <div style="padding:2rem" id="dash-content">
-        <!-- Populated by switchDashTab -->
-      </div>
-    </div>
-  </div>
-</div><!-- /page-dashboard -->
+>
 
 
-<!-- ═══════════════════════ ADMIN DASHBOARD ═══════════════════════ -->
-<div class="page-section" id="page-admin">
-  <div style="display:flex;min-height:100vh">
-    <div class="dashboard-sidebar admin-sidebar d-none d-lg-block">
-      <div style="padding:1.25rem 1.5rem;margin-bottom:1rem;border-bottom:1px solid rgba(255,255,255,0.08)">
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--accent);letter-spacing:0.06em">CAMPBEAST</div>
-        <div style="font-size:0.72rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.1em">Admin Panel</div>
-      </div>
-      <div style="padding:0 0.5rem">
-        <a href="#" class="sidebar-nav-item active" onclick="switchAdminTab('overview')"><i class="bi bi-speedometer2"></i>Dashboard</a>
-        <a href="#" class="sidebar-nav-item" onclick="switchAdminTab('inventory')"><i class="bi bi-box-seam"></i>Inventory</a>
-        <a href="#" class="sidebar-nav-item" onclick="switchAdminTab('bookings')"><i class="bi bi-calendar3-range"></i>Bookings</a>
-        <a href="#" class="sidebar-nav-item" onclick="switchAdminTab('users')"><i class="bi bi-people"></i>Users</a>
-        <a href="#" class="sidebar-nav-item" onclick="switchAdminTab('payments')"><i class="bi bi-credit-card"></i>Payments</a>
-        <a href="#" class="sidebar-nav-item" onclick="switchAdminTab('reviews')"><i class="bi bi-star"></i>Reviews</a>
-        <a href="#" class="sidebar-nav-item" onclick="switchAdminTab('reports')"><i class="bi bi-bar-chart"></i>Reports</a>
-        <div style="height:1px;background:rgba(255,255,255,0.08);margin:0.75rem 1rem"></div>
-        <a href="#" class="sidebar-nav-item" onclick="showPage('home')"><i class="bi bi-arrow-left"></i>View Site</a>
-      </div>
-    </div>
-    <div class="dashboard-main" style="flex:1;background:#f0ede8">
-      <div style="background:var(--charcoal);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between">
-        <h2 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--accent);margin:0;letter-spacing:0.04em">Admin Control Center</h2>
-        <div style="font-size:0.82rem;color:rgba(255,255,255,0.5)">Travel Hawla · CAMPBEAST</div>
-      </div>
-      <div style="padding:2rem" id="admin-content">
-        <!-- Populated by switchAdminTab -->
-      </div>
-    </div>
-  </div>
-</div><!-- /page-admin -->
+
 
 
 <!-- ═══════════════════════ BLOG PAGE ═══════════════════════ -->
@@ -1526,26 +1531,18 @@
 <script>
 // ═══ DATA ═══
 const equipmentData = [
-  { id:1, name:'2-Person Dome Tent', category:'tents', icon:'⛺', desc:'Lightweight waterproof dome tent with easy setup. Perfect for couples or solo campers wanting extra space.', price:850, stock:12, rating:4.8, reviews:142, available:true, tags:['Waterproof','Easy Setup','Carry Bag'] },
-  { id:2, name:'4-Person Family Tent', category:'tents', icon:'🏕️', desc:'Spacious family tent with two separate rooms, excellent ventilation, and full rainfly coverage.', price:1200, stock:8, rating:4.7, reviews:98, available:true, tags:['Family Size','Dual Room','Storm Proof'] },
-  { id:3, name:'6-Person Group Tent', category:'tents', icon:'⛺', desc:'Large group tent ideal for family reunions or friend trips. Quick-pitch system with colour-coded poles.', price:1800, stock:5, rating:4.6, reviews:67, available:true, tags:['Large Capacity','Quick Pitch'] },
-  { id:4, name:'Ultralight Backpacking Tent', category:'tents', icon:'⛺', desc:'Sub-1.5kg ultralight tent for the serious trekker. Minimal footprint, maximum protection.', price:1100, stock:3, rating:4.9, reviews:88, available:true, tags:['Ultralight','Solo/Duo','Expedition'] },
-  { id:5, name:'3-Season Sleeping Bag', category:'sleeping', icon:'🛌', desc:'Comfortable and compact sleeping bag rated to 5°C. Fits adults up to 185cm.', price:450, stock:25, rating:4.7, reviews:203, available:true, tags:['5°C Rating','Compact','Side Zip'] },
-  { id:6, name:'Sub-Zero Sleeping Bag', category:'sleeping', icon:'🛌', desc:'Extreme weather sleeping bag rated to -15°C. Built for Horton Plains and high-altitude cold nights.', price:750, stock:10, rating:4.9, reviews:74, available:true, tags:['-15°C','Down Fill','Waterproof Shell'] },
-  { id:7, name:'Camping Chair — Lightweight', category:'chairs', icon:'🪑', desc:'Foldable camp chair with armrests and carry bag. Holds up to 120kg. Perfect for fireside evenings.', price:250, stock:30, rating:4.5, reviews:156, available:true, tags:['Foldable','Armrests','Carry Bag'] },
-  { id:8, name:'Camping Chair — Deluxe Rocker', category:'chairs', icon:'🪑', desc:'Comfortable rocking camp chair with back support and cup holder. The throne you deserve.', price:380, stock:12, rating:4.8, reviews:89, available:true, tags:['Rocking','Cup Holder','Heavy Duty'] },
-  { id:9, name:'2-Burner Gas Stove', category:'cooking', icon:'🍳', desc:'Reliable 2-burner propane stove with windshields. Boils 1L of water in under 3 minutes.', price:400, stock:18, rating:4.6, reviews:121, available:true, tags:['2 Burner','Windshield','Piezo Ignition'] },
-  { id:10, name:'Complete Cook Set (6-Person)', category:'cooking', icon:'🥘', desc:'Full stainless steel cook set: 2 pots, 1 pan, plates, mugs, utensils for 6 people. Nests compactly.', price:600, stock:14, rating:4.8, reviews:95, available:true, tags:['6-Person','Nesting','Stainless Steel'] },
-  { id:11, name:'Trekking Poles (Pair)', category:'hiking', icon:'🥾', desc:'Adjustable aluminium trekking poles with cork grips and anti-shock springs. Collapsible to 65cm.', price:300, stock:20, rating:4.7, reviews:178, available:true, tags:['Anti-Shock','Adjustable','Compact'] },
-  { id:12, name:'Waterproof Trail Boots — Size Range', category:'hiking', icon:'👢', desc:'Leather hiking boots with Gore-Tex lining. Sizes 36–46 available. Great ankle support for rocky trails.', price:600, stock:8, rating:4.8, reviews:112, available:true, tags:['Gore-Tex','All Sizes','Ankle Support'] },
-  { id:13, name:'LED Lantern — Solar + Battery', category:'lanterns', icon:'🔦', desc:'Bright 300-lumen lantern with solar charging, USB output, and collapsible design. Waterproof.', price:280, stock:22, rating:4.9, reviews:231, available:true, tags:['Solar','USB Charging','Waterproof'] },
-  { id:14, name:'Headlamp — 400 Lumen', category:'lanterns', icon:'🔦', desc:'High-lumen headlamp with red night mode, rechargeable battery, and adjustable strap.', price:200, stock:35, rating:4.7, reviews:189, available:true, tags:['Rechargeable','Red Mode','IPX6'] },
-  { id:15, name:'Folding Camping Table', category:'tables', icon:'🪵', desc:'Aluminium folding table 120×60cm. Folds in half with carry handle. Holds up to 50kg.', price:450, stock:15, rating:4.6, reviews:86, available:true, tags:['Aluminium','Foldable','50kg Capacity'] },
-  { id:16, name:'Roll-Top Camping Table (Compact)', category:'tables', icon:'🪵', desc:'Ultra-portable roll-top table that packs to the size of a water bottle. 80×50cm surface.', price:320, stock:10, rating:4.8, reviews:54, available:true, tags:['Ultralight','Roll-Top','Compact'] },
-  { id:17, name:'30L Day Hiking Pack', category:'backpacks', icon:'🎒', desc:'Ergonomic 30L day pack with hydration sleeve, multiple pockets, and rain cover.', price:400, stock:20, rating:4.7, reviews:147, available:true, tags:['30L','Rain Cover','Hydration Ready'] },
-  { id:18, name:'65L Expedition Backpack', category:'backpacks', icon:'🎒', desc:'Full-featured 65L expedition pack with aluminium frame, hip belt, and adjustable torso fit.', price:700, stock:10, rating:4.9, reviews:93, available:true, tags:['65L','Frame Support','Multi-Day'] },
-  { id:19, name:'Comprehensive First Aid Kit', category:'firstaid', icon:'🩺', desc:'80-piece wilderness first aid kit with guide. Covers cuts, burns, sprains, insect bites, and more.', price:350, stock:25, rating:4.9, reviews:201, available:true, tags:['80 Piece','Wilderness','Waterproof Case'] },
-  { id:20, name:'Emergency Bivvy & Whistle Kit', category:'firstaid', icon:'🆘', desc:'Emergency shelter + signalling kit. Includes thermal bivvy, loud whistle, fire starter, and mirror.', price:250, stock:18, rating:4.8, reviews:74, available:true, tags:['Survival','Emergency','Compact'] },
+  { id:1, name:'2-Person Dome Tent', category:'tents', image:'12.jpg', desc:'Lightweight waterproof dome tent with easy setup.', price:850, stock:12, rating:3.5, reviews:142, tags:['Waterproof','Easy Setup','Carry Bag'] },
+  { id:2, name:'4-Person Family Tent', category:'tents', image:'12.jpg', desc:'Spacious family tent with two separate rooms.', price:1200, stock:8, rating:4.7, reviews:98, tags:['Family Size','Dual Room','Storm Proof'] },
+  { id:3, name:'6-Person Group Tent', category:'tents', image:'12.jpg', desc:'Large group tent ideal for family reunions.', price:1800, stock:5, rating:4.6, reviews:67, tags:['Large Capacity','Quick Pitch'] },
+  { id:5, name:'3-Season Sleeping Bag', category:'sleeping', image:'12.jpg', desc:'Comfortable and compact sleeping bag rated to 5°C.', price:450, stock:25, rating:4.7, reviews:203, tags:['5°C Rating','Compact','Side Zip'] },
+  { id:6, name:'Sub-Zero Sleeping Bag', category:'sleeping', image:'12.jpg', desc:'Extreme weather sleeping bag rated to -15°C.', price:750, stock:10, rating:4.9, reviews:74, tags:['-15°C','Down Fill'] },
+  { id:7, name:'Camping Chair — Lightweight', category:'chairs', image:'12.jpg', desc:'Foldable camp chair with armrests and carry bag.', price:250, stock:30, rating:4.5, reviews:156, tags:['Foldable','Armrests'] },
+  { id:9, name:'2-Burner Gas Stove', category:'cooking', image:'12.jpg', desc:'Reliable 2-burner propane stove with windshields.', price:400, stock:18, rating:4.6, reviews:121, tags:['2 Burner','Windshield'] },
+  { id:11, name:'Trekking Poles (Pair)', category:'hiking', image:'12.jpg', desc:'Adjustable aluminium trekking poles with cork grips.', price:300, stock:20, rating:4.7, reviews:178, tags:['Anti-Shock','Adjustable'] },
+  { id:13, name:'LED Lantern — Solar + Battery', category:'lanterns', image:'12.jpg', desc:'Bright 300-lumen lantern with solar charging.', price:280, stock:22, rating:4.9, reviews:231, tags:['Solar','USB Charging'] },
+  { id:15, name:'Folding Camping Table', category:'tables', image:'12.jpg', desc:'Aluminium folding table 120×60cm. Folds in half.', price:450, stock:15, rating:4.6, reviews:86, tags:['Aluminium','Foldable'] },
+  { id:17, name:'30L Day Hiking Pack', category:'backpacks', image:'12.jpg', desc:'Ergonomic 30L day pack with hydration sleeve.', price:400, stock:20, rating:4.7, reviews:147, tags:['30L','Rain Cover'] },
+  { id:19, name:'Comprehensive First Aid Kit', category:'firstaid', image:'12.jpg', desc:'80-piece wilderness first aid kit with guide.', price:350, stock:25, rating:4.9, reviews:201, tags:['80 Piece','Wilderness'] }
 ];
 
 let cart = [];
@@ -1558,30 +1555,12 @@ function showPage(name) {
   const el = document.getElementById('page-' + name);
   if(el) {
     el.classList.add('active');
-    // Hide footer for dashboard/admin
     const footer = document.getElementById('site-footer');
-    if(name === 'dashboard' || name === 'admin') {
-      footer.style.display = 'none';
-    } else {
-      footer.style.display = 'block';
-    }
+    if(footer) footer.style.display = (name === 'dashboard' || name === 'admin') ? 'none' : 'block';
     window.scrollTo(0, 0);
   }
   if(name === 'catalog') renderCatalog(equipmentData);
   if(name === 'home') renderFeatured();
-  if(name === 'dashboard') { switchDashTab('overview'); }
-  if(name === 'admin') { switchAdminTab('overview'); }
-}
-
-function setActive(id) {
-  document.querySelectorAll('.nav-link-cb').forEach(l => l.classList.remove('active'));
-  const el = document.getElementById(id);
-  if(el) el.classList.add('active');
-}
-
-function toggleMobileMenu() {
-  const m = document.getElementById('mobile-menu');
-  m.style.display = m.style.display === 'none' ? 'block' : 'none';
 }
 
 // ═══ EQUIPMENT RENDERING ═══
@@ -1591,10 +1570,17 @@ function renderStars(rating) {
   return s;
 }
 
+function categoryLabel(cat) {
+  const map = {tents:'Tents',sleeping:'Sleeping Bags',chairs:'Chairs',cooking:'Cooking',hiking:'Hiking',lanterns:'Lanterns',tables:'Tables',backpacks:'Backpacks',firstaid:'First Aid'};
+  return map[cat] || cat;
+}
+
 function renderCard(item, mode='catalog') {
   return `<div class="col-sm-6 col-lg-${mode==='featured'?'3':'4'}" id="item-col-${item.id}">
     <div class="equipment-card" onclick="openItemDetail(${item.id})">
-      <div class="equipment-card-img">${item.icon}</div>
+      <div class="equipment-card-img-box">
+        <img src="${item.image || '12.jpg'}" alt="${item.name}" class="equipment-img">
+      </div>
       <div class="equipment-card-body">
         <span class="equipment-category-badge">${categoryLabel(item.category)}</span>
         <div class="equipment-name">${item.name}</div>
@@ -1606,42 +1592,64 @@ function renderCard(item, mode='catalog') {
           </div>
           <span class="stock-badge ${item.stock>5?'in-stock':'low-stock'}">${item.stock>5?'In Stock':'Only '+item.stock+' left'}</span>
         </div>
-        <div class="d-flex gap-2" onclick="event.stopPropagation()">
-          <button class="btn-rent-card" onclick="openBookingModal(${item.id})">Rent Now</button>
-          <button class="btn-outline-dark-sm" onclick="addToCart(${item.id})"><i class="bi bi-bag-plus"></i></button>
-        </div>
       </div>
     </div>
   </div>`;
 }
 
-function categoryLabel(cat) {
-  const map = {tents:'Tents',sleeping:'Sleeping Bags',chairs:'Chairs',cooking:'Cooking',hiking:'Hiking',lanterns:'Lanterns',tables:'Tables',backpacks:'Backpacks',firstaid:'First Aid'};
-  return map[cat] || cat;
-}
-
 function renderFeatured() {
-  const featured = equipmentData.filter((_,i) => i < 4);
-  document.getElementById('featured-grid').innerHTML = featured.map(i => renderCard(i,'featured')).join('');
+  const featuredGrid = document.getElementById('featured-grid');
+  if(featuredGrid) {
+    const featured = equipmentData.slice(0, 4);
+    featuredGrid.innerHTML = featured.map(i => renderCard(i,'featured')).join('');
+  }
 }
 
 function renderCatalog(items) {
-  document.getElementById('catalog-grid').innerHTML = items.length ? items.map(i => renderCard(i,'catalog')).join('') : '<div class="col-12 text-center py-5" style="color:#aaa;font-size:1.1rem">No items match your search. Try adjusting filters.</div>';
-  document.getElementById('catalog-count').textContent = items.length;
+  const grid = document.getElementById('catalog-grid');
+  const count = document.getElementById('catalog-count');
+  if(grid) {
+    grid.innerHTML = items.length ? items.map(i => renderCard(i,'catalog')).join('') : '<div class="col-12 text-center py-5" style="color:#aaa;font-size:1.1rem">No items match your search. Try adjusting filters.</div>';
+  }
+  if(count) count.textContent = items.length;
 }
 
+// ═══ FILTERING LOGIC (FIXED) ═══
 function filterCatalog() {
   let items = [...equipmentData];
-  if(currentCategory !== 'all') items = items.filter(i => i.category === currentCategory);
-  const q = document.getElementById('catalog-search').value.toLowerCase();
-  if(q) items = items.filter(i => i.name.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q) || i.category.toLowerCase().includes(q));
-  const avail = document.getElementById('filter-avail').value;
-  if(avail === 'available') items = items.filter(i => i.stock > 0);
-  const sort = document.getElementById('filter-sort').value;
-  if(sort === 'price-asc') items.sort((a,b) => a.price - b.price);
-  else if(sort === 'price-desc') items.sort((a,b) => b.price - a.price);
-  else if(sort === 'rating') items.sort((a,b) => b.rating - a.rating);
-  else if(sort === 'name') items.sort((a,b) => a.name.localeCompare(b.name));
+
+  // 1. Category Filter
+  if(currentCategory !== 'all') {
+    items = items.filter(i => i.category === currentCategory);
+  }
+
+  // 2. Search Filter (Safe check)
+  const searchInput = document.getElementById('catalog-search');
+  if(searchInput && searchInput.value) {
+    const q = searchInput.value.toLowerCase();
+    items = items.filter(i => 
+      i.name.toLowerCase().includes(q) || 
+      i.desc.toLowerCase().includes(q) || 
+      i.category.toLowerCase().includes(q)
+    );
+  }
+
+  // 3. Availability Filter (Safe check - awula thibbe methana)
+  const availDropdown = document.getElementById('filter-avail');
+  if(availDropdown && availDropdown.value === 'available') {
+    items = items.filter(i => i.stock > 0);
+  }
+
+  // 4. Sort Filter (Safe check)
+  const sortDropdown = document.getElementById('filter-sort');
+  if(sortDropdown && sortDropdown.value) {
+    const sort = sortDropdown.value;
+    if(sort === 'price-asc') items.sort((a,b) => a.price - b.price);
+    else if(sort === 'price-desc') items.sort((a,b) => b.price - a.price);
+    else if(sort === 'rating') items.sort((a,b) => b.rating - a.rating);
+    else if(sort === 'name') items.sort((a,b) => a.name.localeCompare(b.name));
+  }
+
   renderCatalog(items);
 }
 
@@ -1654,102 +1662,38 @@ function filterByCategory(cat, btn) {
 
 function resetFilters() {
   currentCategory = 'all';
-  document.getElementById('catalog-search').value = '';
-  document.getElementById('filter-sort').value = '';
-  document.getElementById('filter-avail').value = '';
-  document.querySelectorAll('.category-pill').forEach((p,i) => { if(i===0) p.classList.add('active'); else p.classList.remove('active'); });
+  
+  const searchInput = document.getElementById('catalog-search');
+  if(searchInput) searchInput.value = '';
+  
+  const sortDropdown = document.getElementById('filter-sort');
+  if(sortDropdown) sortDropdown.value = '';
+  
+  const availDropdown = document.getElementById('filter-avail');
+  if(availDropdown) availDropdown.value = '';
+
+  document.querySelectorAll('.category-pill').forEach((p,i) => { 
+    if(i===0) p.classList.add('active'); 
+    else p.classList.remove('active'); 
+  });
+  
   renderCatalog(equipmentData);
-}
-
-// ═══ ITEM DETAIL ═══
-function openItemDetail(id) {
-  currentItem = equipmentData.find(i => i.id === id);
-  if(!currentItem) return;
-  const related = equipmentData.filter(i => i.category === currentItem.category && i.id !== id).slice(0,4);
-  document.getElementById('item-detail-content').innerHTML = `
-    <div class="col-lg-6">
-      <div class="item-big-icon">${currentItem.icon}</div>
-      <div class="d-flex gap-2 mt-3">
-        ${[currentItem.icon,'🏕️','📦','🎯'].map((ic,idx) => `<div class="item-thumb ${idx===0?'active':''}">${ic}</div>`).join('')}
-      </div>
-    </div>
-    <div class="col-lg-6">
-      <span class="equipment-category-badge mb-2">${categoryLabel(currentItem.category)}</span>
-      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--forest);letter-spacing:0.03em;line-height:1.05;margin-bottom:0.5rem">${currentItem.name}</h1>
-      <div class="d-flex align-items-center gap-3 mb-3">
-        <div class="equipment-rating" style="font-size:1rem">${renderStars(currentItem.rating)} <span style="font-weight:700;color:var(--charcoal)">${currentItem.rating}</span></div>
-        <span style="font-size:0.85rem;color:#aaa">${currentItem.reviews} reviews</span>
-        <span class="stock-badge ${currentItem.stock>5?'in-stock':'low-stock'}">${currentItem.stock>5?'In Stock':'Only '+currentItem.stock+' left'}</span>
-      </div>
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--bark);letter-spacing:0.03em;margin-bottom:0.25rem">LKR ${currentItem.price.toLocaleString()}<span style="font-family:'Inter',sans-serif;font-size:1rem;font-weight:500;color:#aaa"> per day</span></div>
-      <p style="color:#666;line-height:1.75;margin-bottom:1.5rem">${currentItem.desc}</p>
-      <div class="d-flex flex-wrap gap-2 mb-1.5rem">
-        ${currentItem.tags.map(t => `<span style="background:rgba(74,124,63,0.1);color:var(--pine);font-size:0.75rem;font-weight:600;padding:4px 12px;border-radius:20px">${t}</span>`).join('')}
-      </div>
-      <div style="background:var(--cream);border-radius:8px;padding:1.25rem;margin:1.5rem 0">
-        <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--forest);margin-bottom:0.75rem">Quick Booking</div>
-        <div class="row g-2">
-          <div class="col-6"><label class="form-label-cb">Start Date</label><input type="date" class="form-input-cb" id="quick-start"></div>
-          <div class="col-6"><label class="form-label-cb">End Date</label><input type="date" class="form-input-cb" id="quick-end"></div>
-        </div>
-      </div>
-      <div class="d-flex gap-3">
-        <button class="btn-confirm" style="flex:2" onclick="openBookingModal(${currentItem.id})">Rent Now</button>
-        <button class="btn-outline-dark-sm" style="flex:1" onclick="addToCart(${currentItem.id});showToast('${currentItem.name} added to cart!')"><i class="bi bi-bag-plus me-1"></i>Add to Cart</button>
-      </div>
-      <div style="margin-top:2rem">
-        <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--forest);margin-bottom:1rem">Customer Reviews</div>
-        ${[{name:'Chathu R.',stars:5,text:'Excellent condition, arrived clean and on time. The tent was easy to set up even in low light.',date:'June 1, 2025'},{name:'Malini S.',stars:5,text:'Used it for 5 days at Horton Plains. Zero issues, very sturdy. Great value for the price.',date:'May 22, 2025'},{name:'Isuru W.',stars:4,text:'Good quality gear. Delivery was a little late but the driver called ahead. Would rent again.',date:'May 10, 2025'}].map(r => `
-          <div class="review-card">
-            <div class="d-flex justify-content-between align-items-start mb-2">
-              <div><div class="reviewer-name">${r.name}</div><div class="equipment-rating" style="font-size:0.85rem">${renderStars(r.stars)}</div></div>
-              <div class="review-date">${r.date}</div>
-            </div>
-            <p style="font-size:0.87rem;color:#666;line-height:1.6;margin:0">${r.text}</p>
-          </div>`).join('')}
-      </div>
-    </div>
-    ${related.length ? `<div class="col-12 mt-3"><div style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--forest);letter-spacing:0.03em;margin-bottom:1rem">Related Equipment</div><div class="row g-3">${related.map(i => renderCard(i,'catalog')).join('')}</div></div>` : ''}
-  `;
-  showPage('item-detail');
-}
-
-
-
-
-
-// ═══ FAQ TOGGLE ═══
-function toggleFaq(el) {
-  const answer = el.nextElementSibling;
-  const icon = el.querySelector('i');
-  if(answer.classList.contains('open')) {
-    answer.classList.remove('open');
-    icon.className = 'bi bi-chevron-down';
-  } else {
-    document.querySelectorAll('.faq-answer.open').forEach(a => { a.classList.remove('open'); a.previousElementSibling.querySelector('i').className = 'bi bi-chevron-down'; });
-    answer.classList.add('open');
-    icon.className = 'bi bi-chevron-up';
-  }
 }
 
 // ═══ TOAST ═══
 function showToast(msg) {
   const t = document.getElementById('toast-cb');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 3000);
+  if(t) {
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
 }
 
 // ═══ INIT ═══
 (function init() {
   renderFeatured();
   renderCatalog(equipmentData);
-  // Set default dates for modals
-  const today = new Date().toISOString().split('T')[0];
-  const startEl = document.getElementById('modal-start');
-  const endEl = document.getElementById('modal-end');
-  if(startEl) startEl.value = today;
-  if(endEl) endEl.value = new Date(Date.now()+86400000).toISOString().split('T')[0];
 })();
 </script>
 </body>
